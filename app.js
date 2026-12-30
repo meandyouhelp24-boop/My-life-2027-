@@ -197,3 +197,5 @@ $("ex").onclick = async () => {
 
 $("out").onclick = async () => { await sb.auth.signOut(); show(); };
 show();
+import { initReminders } from "./notifcentre.js";
+initReminders();
