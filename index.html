@@ -7,8 +7,9 @@
 <style>
 body{font-family:system-ui,sans-serif;background:#1B1230;color:#F6EDE3;margin:0 auto;padding:1.5rem;max-width:420px}
 input:not([type=checkbox]),button{width:100%;min-height:48px;margin:.4rem 0;font-size:1rem;border-radius:12px;border:0;padding:0 .8rem}
-li button{width:auto;min-height:40px}
 button{background:#FF5A47;color:#1B1230;font-weight:700}
+li button{width:auto;min-height:40px}
+ul{padding-left:1rem}
 </style>
 </head>
 <body>
@@ -18,9 +19,16 @@ button{background:#FF5A47;color:#1B1230;font-weight:700}
 <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
 <button>Sign in</button>
 </form>
+<div id="app" hidden>
+<p id="hi"></p>
+<button id="out">Sign out</button>
 <h2>Today</h2>
 <form id="tf"><input id="ttl" maxlength="200" placeholder="Add a task" required><button>Add</button></form>
-<ul id="tl"></ul></button></div>
+<ul id="tl"></ul>
+<h2>Habits</h2>
+<form id="hf"><input id="hn" maxlength="100" placeholder="New daily habit" required><button>Add</button></form>
+<ul id="hl"></ul>
+</div>
 <p id="msg"></p>
 <script type="module" src="app.js"></script>
 </body>
