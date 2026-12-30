@@ -12,6 +12,9 @@ button{background:#FF5A47;color:#1B1230;font-weight:700}
 li button{width:auto;min-height:40px}
 ul{padding-left:1rem}
 #wd label{display:inline-block;margin:.2rem .7rem .2rem 0}
+#dn{display:flex;gap:.5rem;align-items:center}
+#dn button{width:auto;flex:none;padding:0 1rem}
+#dn b{flex:1;text-align:center}
 </style>
 </head>
 <body>
@@ -24,10 +27,13 @@ ul{padding-left:1rem}
 <div id="app" hidden>
 <p id="hi"></p>
 <button id="out">Sign out</button>
-<h2>Today</h2>
+<div id="dn"><button id="pd">Previous</button><b id="dl"></b><button id="nd">Next</button></div>
+<button id="td">Jump to today</button>
+<h2>Tasks</h2>
 <form id="tf"><input id="ttl" maxlength="200" placeholder="Add a task" required><button>Add</button></form>
 <ul id="tl"></ul>
 <h2>Habits</h2>
+<p id="wk"></p>
 <form id="hf">
 <input id="hn" maxlength="100" placeholder="New habit" required>
 <div id="wd">
