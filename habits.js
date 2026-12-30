@@ -17,8 +17,9 @@ export async function listHabits() {
     .is("archived_at", null).order("created_at"));
 }
 
-export async function addHabit(name) {
-  return check(await sb.from("habits").insert({ name }).select().single());
+export async function addHabit(name, weekdays) {
+  return check(await sb.from("habits")
+    .insert({ name, weekdays }).select().single());
 }
 
 export async function entriesFor(date) {
