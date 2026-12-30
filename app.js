@@ -1,6 +1,8 @@
 import { sb } from "./supa.js";
 import { today, tomorrow, listTasks, addTask, setDone, moveTask } from "./tasks.js";
 import { listHabits, addHabit, entriesFor, isScheduled, setEntry } from "./habits.js";
+import { listNotes, addNote, deleteNote } from "./notes.js";
+import { exportAll } from "./export.js";
 
 const $ = id => document.getElementById(id);
 
@@ -48,6 +50,21 @@ async function renderHabits() {
   }
 }
 
+async function renderNotes() {
+  const ul = $("nl");
+  ul.replaceChildren();
+  for (const n of await listNotes()) {
+    const li = document.createElement("li");
+    const text = document.createElement("span");
+    text.textContent = n.body + " ";
+    const del = document.createElement("button");
+    del.textContent = "Delete";
+    del.onclick = async () => { await deleteNote(n.id); renderNotes(); };
+    li.append(text, del);
+    ul.append(li);
+  }
+}
+
 async function show() {
   const { data: { session } } = await sb.auth.getSession();
   $("f").hidden = !!session;
@@ -56,6 +73,7 @@ async function show() {
     $("hi").textContent = "Signed in as " + session.user.email;
     renderTasks();
     renderHabits();
+    renderNotes();
   }
 }
 
@@ -77,9 +95,24 @@ $("tf").onsubmit = async e => {
 
 $("hf").onsubmit = async e => {
   e.preventDefault();
-  await addHabit($("hn").value.trim());
+  const days = [...document.querySelectorAll("#wd input:checked")].map(x => +x.value);
+  if (!days.length) { alert("Pick at least one day."); return; }
+  await addHabit($("hn").value.trim(), days);
   $("hn").value = "";
   renderHabits();
+};
+
+$("nf").onsubmit = async e => {
+  e.preventDefault();
+  await addNote($("nb").value.trim());
+  $("nb").value = "";
+  renderNotes();
+};
+
+$("ex").onclick = async () => {
+  $("msg").textContent = "Preparing your backup...";
+  try { await exportAll(); $("msg").textContent = "Backup downloaded."; }
+  catch (err) { $("msg").textContent = "Backup failed: " + err.message; }
 };
 
 $("out").onclick = async () => { await sb.auth.signOut(); show(); };
