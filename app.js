@@ -199,3 +199,5 @@ $("out").onclick = async () => { await sb.auth.signOut(); show(); };
 show();
 import { initReminders } from "./notifcentre.js";
 initReminders();
+import { initWardrobe } from "./wardrobecentre.js";
+initWardrobe();
