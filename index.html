@@ -6,10 +6,12 @@
 <title>MY LIFE 2027</title>
 <style>
 body{font-family:system-ui,sans-serif;background:#1B1230;color:#F6EDE3;margin:0 auto;padding:1.5rem;max-width:420px}
-input:not([type=checkbox]),button{width:100%;min-height:48px;margin:.4rem 0;font-size:1rem;border-radius:12px;border:0;padding:0 .8rem}
+input:not([type=checkbox]),button,textarea{width:100%;min-height:48px;margin:.4rem 0;font-size:1rem;border-radius:12px;border:0;padding:0 .8rem}
+textarea{min-height:90px;padding:.6rem .8rem;font-family:inherit}
 button{background:#FF5A47;color:#1B1230;font-weight:700}
 li button{width:auto;min-height:40px}
 ul{padding-left:1rem}
+#wd label{display:inline-block;margin:.2rem .7rem .2rem 0}
 </style>
 </head>
 <body>
@@ -26,8 +28,25 @@ ul{padding-left:1rem}
 <form id="tf"><input id="ttl" maxlength="200" placeholder="Add a task" required><button>Add</button></form>
 <ul id="tl"></ul>
 <h2>Habits</h2>
-<form id="hf"><input id="hn" maxlength="100" placeholder="New daily habit" required><button>Add</button></form>
+<form id="hf">
+<input id="hn" maxlength="100" placeholder="New habit" required>
+<div id="wd">
+<label><input type="checkbox" value="1" checked> Mon</label>
+<label><input type="checkbox" value="2" checked> Tue</label>
+<label><input type="checkbox" value="3" checked> Wed</label>
+<label><input type="checkbox" value="4" checked> Thu</label>
+<label><input type="checkbox" value="5" checked> Fri</label>
+<label><input type="checkbox" value="6" checked> Sat</label>
+<label><input type="checkbox" value="7" checked> Sun</label>
+</div>
+<button>Add habit</button>
+</form>
 <ul id="hl"></ul>
+<h2>Notes</h2>
+<form id="nf"><textarea id="nb" maxlength="5000" placeholder="A thought, idea or reminder" required></textarea><button>Save note</button></form>
+<ul id="nl"></ul>
+<h2>Backup</h2>
+<button id="ex">Download my data</button>
 </div>
 <p id="msg"></p>
 <script type="module" src="app.js"></script>
