@@ -1,7 +1,8 @@
 import { sb } from "./supa.js";
 
 const TABLES = ["profiles", "tasks", "task_moves", "activity_log",
-  "habits", "habit_entries", "notes"];
+  "habits", "habit_entries", "notes", "goals", "stars",
+  "reminders", "wardrobe_items"];
 
 export async function exportAll() {
   const out = { app: "MY LIFE 2027", exported_at: new Date().toISOString() };
