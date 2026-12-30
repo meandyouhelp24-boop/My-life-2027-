@@ -8,8 +8,30 @@ import { weekSummary } from "./history.js";
 import { listGoals, addGoal, setGoalDone } from "./goals.js";
 import { listStars } from "./stars.js";
 
+import { createCalendar } from "./calendar.js";
+
 const $ = id => document.getElementById(id);
-let day = today();
+
+function plannerToday() {
+  const d = new Date();
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const date = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${date}`;
+}
+
+function plannerShift(value, amount) {
+  const d = new Date(value + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + amount);
+  return d.toISOString().slice(0, 10);
+}
+
+let day = plannerToday();
+
+const updateCalendar = createCalendar($("dn"), selected => {
+  day = selected;
+  renderDay();
+});
 
 async function renderStars() {
   const stars = await listStars();
@@ -104,7 +126,8 @@ async function renderNotes() {
 }
 
 function renderDay() {
-  $("dl").textContent = day === today() ? "Today" : niceDate(day);
+  $("dl").textContent = day === plannerToday() ? "Today" : niceDate(day);
+  updateCalendar(day);
   renderTasks();
   renderHabits();
 }
@@ -122,9 +145,9 @@ async function show() {
   }
 }
 
-$("pd").onclick = () => { day = addDays(day, -1); renderDay(); };
-$("nd").onclick = () => { day = addDays(day, 1); renderDay(); };
-$("td").onclick = () => { day = today(); renderDay(); };
+$("pd").onclick = () => { day = plannerShift(day, -1); renderDay(); };
+$("nd").onclick = () => { day = plannerShift(day, 1); renderDay(); };
+$("td").onclick = () => { day = plannerToday(); renderDay(); };
 
 $("f").onsubmit = async e => {
   e.preventDefault();
