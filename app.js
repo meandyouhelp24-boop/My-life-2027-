@@ -1,17 +1,34 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
+import { sb } from "./supa.js";
+import { today, tomorrow, listTasks, addTask, setDone, moveTask } from "./tasks.js";
 
-const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = id => document.getElementById(id);
+
+async function renderTasks() {
+  const ul = $("tl");
+  ul.replaceChildren();
+  for (const t of await listTasks(today())) {
+    const li = document.createElement("li");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!t.completed_at;
+    cb.onchange = async () => { await setDone(t, cb.checked); renderTasks(); };
+    const label = document.createElement("span");
+    label.textContent = " " + t.title + " ";
+    const mv = document.createElement("button");
+    mv.textContent = "Tomorrow";
+    mv.onclick = async () => { await moveTask(t, tomorrow()); renderTasks(); };
+    li.append(cb, label, mv);
+    ul.append(li);
+  }
+}
 
 async function show() {
   const { data: { session } } = await sb.auth.getSession();
   $("f").hidden = !!session;
   $("app").hidden = !session;
   if (session) {
-    const { data } = await sb.from("profiles").select("display_name");
-    $("hi").textContent = "Signed in as " + session.user.email +
-      " | profiles visible to you: " + (data ? data.length : 0);
+    $("hi").textContent = "Signed in as " + session.user.email;
+    renderTasks();
   }
 }
 
@@ -22,6 +39,13 @@ $("f").onsubmit = async e => {
     email: $("email").value, password: $("pw").value });
   $("msg").textContent = error ? "Could not sign in: " + error.message : "";
   show();
+};
+
+$("tf").onsubmit = async e => {
+  e.preventDefault();
+  await addTask($("ttl").value.trim(), today());
+  $("ttl").value = "";
+  renderTasks();
 };
 
 $("out").onclick = async () => { await sb.auth.signOut(); show(); };
