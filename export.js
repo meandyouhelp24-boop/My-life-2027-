@@ -3,7 +3,8 @@ import { sb } from "./supa.js";
 const TABLES = ["profiles", "tasks", "task_moves", "activity_log",
   "habits", "habit_entries", "notes", "goals", "stars",
   "reminders", "wardrobe_items", "skills", "skill_techniques",
-  "skill_notes", "projects", "project_tasks", "project_photos"];
+  "skill_notes", "projects", "project_tasks", "project_photos",
+  "vision_items"];
 
 export async function exportAll() {
   const out = { app: "MY LIFE 2027", exported_at: new Date().toISOString() };
