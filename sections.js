@@ -53,3 +53,4 @@ export const SECTIONS = {
   settings: { tab: "me", title: "Settings and Backup", tag: "Your account", img: null, c: ["#354B3B", "#87977A"], live: true,
     intro: "Sign out or download a backup of your data." }
 };
+SECTIONS.skills.live = true;
