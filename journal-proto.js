@@ -164,7 +164,6 @@
 
   function composite(scale) {
     const pw = canvas.getWidth(), ph = canvas.getHeight(), z = canvas.getZoom();
-    canvas.discardActiveObject();
     canvas.setDimensions({ width: LW, height: LH }); canvas.setZoom(1);
     let layer;
     try { layer = canvas.toCanvasElement(1); } finally { canvas.setDimensions({ width: pw, height: ph }); canvas.setZoom(z); canvas.requestRenderAll(); }
@@ -211,7 +210,7 @@
     if (kind === "heading") t = textbox("A beautiful day", { fontFamily: "Playfair Display", fontWeight: "bold", fontSize: 76, textAlign: "center", width: 700 });
     else if (kind === "note") t = textbox("A little note to remember...", { fontFamily: "Caveat", fontSize: 64, fill: state.bg === "forest" ? PAL.goldL : PAL.goldD });
     else if (kind === "quote") t = textbox("\u201CWrite your quote here\u201D", { fontFamily: "Cormorant Garamond", fontStyle: "italic", fontSize: 58, textAlign: "center" });
-    else if (kind === "date") t = textbox(new Date($("date").value + "T12:00:00").toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).toUpperCase(),
+    else if (kind === "date") t = textbox(new Date(($("date").value || todayISO()) + "T12:00:00").toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).toUpperCase(),
       { fontFamily: "Courier Prime", fontSize: 34, fill: state.bg === "forest" ? PAL.goldL : PAL.goldD, textAlign: "center", charSpacing: 120 });
     else if (kind === "title") t = textbox($("title").value.trim() || "My Day", { fontFamily: "Playfair Display", fontWeight: "bold", fontSize: 84, textAlign: "center", width: 760 });
     else t = textbox("Tap Edit to write about your day...", {});
@@ -242,7 +241,6 @@
     if (f === "white") img.set({ stroke: "#FFFFFF", strokeWidth: 26, strokeUniform: true, shadow: new fabric.Shadow({ color: "rgba(38,52,43,.38)", blur: 12, offsetX: 3, offsetY: 5 }) });
     else if (f === "gold") img.set({ stroke: PAL.gold, strokeWidth: 14, strokeUniform: true, shadow: new fabric.Shadow({ color: "rgba(38,52,43,.3)", blur: 10, offsetX: 3, offsetY: 4 }) });
     else img.set({ stroke: null, strokeWidth: 0, shadow: null });
-    img.set("frameName", f);
   }
   async function addPhotos(files, frame) {
     for (const f of files) {
@@ -286,7 +284,7 @@
       c.append(pick, el("span", { class: "div" }));
     }
     if (o instanceof IMG) {
-      c.append(cbtn("Frame", () => { const n = { none: "white", white: "gold", gold: "none" }; frameStyle(o, n[o.frameName || "none"]); refresh(); }), el("span", { class: "div" }));
+      c.append(cbtn("Frame", () => { const cur = o.stroke === "#FFFFFF" ? "white" : (o.stroke === PAL.gold ? "gold" : "none"); const n = { none: "white", white: "gold", gold: "none" }; frameStyle(o, n[cur]); refresh(); }), el("span", { class: "div" }));
     }
     c.append(
       cbtn("\u21BA", () => { o.rotate((o.angle || 0) - 15); o.setCoords(); refresh(); }),

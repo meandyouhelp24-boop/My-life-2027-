@@ -146,7 +146,7 @@ function bow(main, dark) {
 }
 function banner(main, dark) {
   return [P("M0 14L28 14L28 50L0 50L12 32Z", dark, null, 0), P("M120 14L92 14L92 50L120 50L108 32Z", dark, null, 0),
-    P("M20 42L28 50L28 42Z", "#00000040", null, 0), P("M100 42L92 50L92 42Z", "#00000040", null, 0),
+    P("M20 42L28 50L28 42Z", "rgba(0,0,0,0.25)", null, 0), P("M100 42L92 50L92 42Z", "rgba(0,0,0,0.25)", null, 0),
     P("M20 6L100 6L100 42L20 42Z", main, PAL.goldD, 1.5)];
 }
 function tape(fill, pattern, id) {
