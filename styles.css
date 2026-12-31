@@ -149,3 +149,25 @@ button.chip{cursor:pointer}
 .auth-card{width:100%;max-width:380px;background:var(--paper);border-radius:26px;padding:1.6rem 1.3rem;box-shadow:0 14px 40px rgba(0,0,0,.28);text-align:center}
 .auth-card form{display:grid;gap:.7rem;margin-top:1rem}
 .auth-card .script{color:var(--gold);margin-bottom:.2rem}
+.glance.three{grid-template-columns:repeat(3,1fr)}
+.cat-title{margin:1.4rem 0 .6rem}
+.skill-card,.project-card{display:block;position:relative;background:var(--paper);border-radius:6px;padding:1.1rem 1rem .9rem;margin-bottom:1rem;text-decoration:none;box-shadow:0 5px 14px rgba(38,52,43,.14)}
+.skill-card:nth-child(odd){transform:rotate(-.6deg)}
+.skill-card:nth-child(even){transform:rotate(.5deg)}
+.skill-card::before,.project-card::before{content:"";position:absolute;top:-9px;left:50%;width:64px;height:18px;margin-left:-32px;background:rgba(217,182,160,.85);transform:rotate(-3deg)}
+.skill-card h3,.project-card h3{margin:.3rem 0 .2rem}
+.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:.5rem 0}
+.meter i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .3s}
+.status{display:inline-block;padding:.15rem .7rem;border-radius:99px;font:700 .7rem var(--sans);letter-spacing:.06em;text-transform:uppercase;background:#E9DDC9;color:var(--ink)}
+.status.s-learning{background:var(--blush)}
+.status.s-in_progress{background:var(--gold)}
+.status.s-completed{background:var(--sage);color:#fff}
+.status.s-paused{background:#D8D2C4}
+.field{display:block}
+.field span{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.2rem}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:1rem .8rem;margin:.6rem 0 1rem}
+.polaroid{position:relative;margin:0;background:#fff;padding:.5rem .5rem .6rem;box-shadow:0 5px 14px rgba(38,52,43,.18)}
+.polaroid:nth-child(odd){transform:rotate(-1.5deg)}
+.polaroid:nth-child(even){transform:rotate(1.2deg)}
+.polaroid img{width:100%;aspect-ratio:1;object-fit:cover}
+.polaroid figcaption{font-size:.85rem;padding-top:.4rem;display:grid;gap:.3rem}
