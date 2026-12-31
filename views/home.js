@@ -1,0 +1,71 @@
+import { h, tile, ring, localToday } from "../ui.js";
+import { SECTIONS } from "../sections.js";
+import { listTasks } from "../tasks.js";
+import { listHabits, entriesFor, isScheduled } from "../habits.js";
+import { weekSummary } from "../history.js";
+import { listReminders, isDue, dueTime } from "../reminders.js";
+import { listStars } from "../stars.js";
+
+const QUOTES = [
+  "Small steps, taken often, build a whole new life.",
+  "Be gentle with yourself. You are still growing.",
+  "Today is a blank page. Write something you will love.",
+  "Progress is quiet. Keep showing up.",
+  "Make something with your hands today.",
+  "Rest is part of the plan.",
+  "A tidy corner can calm a busy mind.",
+  "Learn one new thing. That is enough.",
+  "Water the plants you want to see grow.",
+  "You do not have to do it all today.",
+  "Notice something beautiful, and write it down.",
+  "Your dreams are allowed to take their time."
+];
+
+const stat = (label, value, sub) => h("div", { class: "stat" }, h("b", null, value), h("small", null, label + " " + sub));
+
+async function fill(glance, coming) {
+  const d = localToday();
+  const [tasks, habits, entries, stars, week, rems] = await Promise.all([
+    listTasks(d), listHabits(), entriesFor(d), listStars(), weekSummary(), listReminders()]);
+  const sched = habits.filter(x => isScheduled(x, d));
+  const hDone = sched.filter(x => entries.some(e => e.habit_id === x.id && e.status === "done")).length;
+  const tDone = tasks.filter(t => t.completed_at).length;
+  const total = week.done + week.notDone;
+  glance.replaceChildren(
+    stat("Tasks", tDone + "/" + tasks.length, "done"),
+    stat("Habits", hDone + "/" + sched.length, "done"),
+    stat("Stars", String(stars.length), "earned"),
+    h("div", { class: "stat" }, ring(total ? week.done / total * 100 : 0), h("small", null, "This week")));
+  const next = rems.filter(r => r.enabled).sort((a, b) => dueTime(a) - dueTime(b)).slice(0, 3);
+  coming.replaceChildren(h("h2", null, "Coming up"));
+  if (!next.length) coming.append(h("p", { class: "empty" }, "No reminders yet. Add one in Today."));
+  for (const r of next) {
+    coming.append(h("p", null, (isDue(r) ? "Due now: " : "") + r.title + " \u2014 " +
+      dueTime(r).toLocaleString("en-IE", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })));
+  }
+}
+
+export async function homeView(root) {
+  const now = new Date();
+  const hr = now.getHours();
+  const greet = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
+  const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+  const glance = h("section", { class: "glance" });
+  const coming = h("section", { class: "card" }, h("h2", null, "Coming up"), h("p", { class: "hint" }, "Loading..."));
+  const grid = h("div", { class: "grid" });
+  Object.entries(SECTIONS).filter(([id]) => id !== "settings")
+    .forEach(([id, s], i) => grid.append(tile(id, s, i % 3 === 0 ? "wide" : "")));
+  root.append(
+    h("section", { class: "cover home-cover", style: "--cover:url('images/home.jpg');--c1:#C99B50;--c2:#D9B6A0" },
+      h("div", { class: "cover-text" },
+        h("p", { class: "masthead" }, "MY LIFE 2027"),
+        h("span", { class: "script" }, greet),
+        h("h1", null, "Different lives. Different dreams. One beautiful journey."),
+        h("p", { class: "date" }, now.toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "long", year: "numeric" })))),
+    h("div", { class: "pad" },
+      h("div", { class: "card quote" }, QUOTES[dayOfYear % QUOTES.length], h("small", null, "Today's inspiration")),
+      glance, coming,
+      h("h2", { class: "sec-title" }, "Explore"),
+      grid));
+  fill(glance, coming).catch(e => coming.append(h("p", { class: "err" }, "Could not load your day: " + e.message)));
+}
