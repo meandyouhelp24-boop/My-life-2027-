@@ -210,3 +210,15 @@ button.chip{cursor:pointer}
 .vision-tile figcaption{font:600 1.25rem/1.2 var(--script);padding:.4rem .2rem 0}
 .vision-tile figcaption small{display:block;font:500 .72rem var(--sans);color:var(--muted)}
 .vision-tile .btn{margin-top:.4rem}
+.strip{display:flex;gap:.8rem;overflow-x:auto;padding:.7rem .3rem 1.1rem;scroll-snap-type:x mandatory}
+.strip a{flex:0 0 40%;scroll-snap-align:start;text-decoration:none;color:inherit}
+.strip img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:5px solid #fff;box-shadow:0 5px 14px rgba(38,52,43,.22)}
+.strip a:nth-child(odd) img{transform:rotate(-1.5deg)}
+.strip a:nth-child(even) img{transform:rotate(1.2deg)}
+.strip small{display:block;font:600 1.1rem/1.2 var(--script);padding-top:.4rem}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.6rem 0}
+.result{margin:0;background:#fff;padding:.35rem;border-radius:4px;box-shadow:0 3px 10px rgba(38,52,43,.15)}
+.result img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.result figcaption{padding-top:.35rem}
+.result .btn{width:100%}
+.vision-tile figcaption a{color:inherit}
