@@ -1,203 +1,101 @@
 import { sb } from "./supa.js";
-import { today, listTasks, addTask, setDone, moveTask } from "./tasks.js";
-import { listHabits, addHabit, entriesFor, isScheduled, setEntry } from "./habits.js";
-import { listNotes, addNote, deleteNote } from "./notes.js";
-import { exportAll } from "./export.js";
-import { addDays, niceDate } from "./dates.js";
-import { weekSummary } from "./history.js";
-import { listGoals, addGoal, setGoalDone } from "./goals.js";
-import { listStars } from "./stars.js";
-
-import { createCalendar } from "./calendar.js";
+import { TABS, SECTIONS } from "./sections.js";
+import { h, icon } from "./ui.js";
+import { listReminders, isDue } from "./reminders.js";
+import { registerSW, notifyDue } from "./alerts.js";
+import { homeView } from "./views/home.js";
+import { todayView } from "./views/today.js";
+import { hubView } from "./views/hub.js";
+import { soonView } from "./views/soon.js";
+import { wardrobeView } from "./views/wardrobe.js";
+import { goalsView } from "./views/goals.js";
+import { journalView } from "./views/journal.js";
+import { progressView } from "./views/progress.js";
+import { settingsView } from "./views/settings.js";
 
 const $ = id => document.getElementById(id);
+const VIEWS = { wardrobe: wardrobeView, goals: goalsView, journal: journalView, progress: progressView, settings: settingsView };
+const TAB_VIEWS = {
+  home: homeView,
+  today: todayView,
+  learn: r => hubView(r, "learn"),
+  create: r => hubView(r, "create"),
+  me: r => hubView(r, "me")
+};
+let session = null;
+let badge = null;
 
-function plannerToday() {
-  const d = new Date();
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const date = String(d.getDate()).padStart(2, "0");
-  return `${year}-${month}-${date}`;
+function buildTabs() {
+  const inner = h("div", { class: "tabs-in" });
+  for (const t of TABS) {
+    const a = h("a", { class: "tab", href: "#/" + t.id, "data-tab": t.id }, icon(t.icon), h("span", null, t.label));
+    if (t.id === "today") { badge = h("i", { class: "badge", hidden: true }, "0"); a.append(badge); }
+    inner.append(a);
+  }
+  $("tabs").replaceChildren(inner);
 }
 
-function plannerShift(value, amount) {
-  const d = new Date(value + "T00:00:00Z");
-  d.setUTCDate(d.getUTCDate() + amount);
-  return d.toISOString().slice(0, 10);
+function paintBar(tab, sec) {
+  const left = sec
+    ? h("a", { class: "back", href: "#/" + tab }, icon("back"), h("span", null, TABS.find(t => t.id === tab).label))
+    : h("span", { class: "brand" }, "MY LIFE 2027");
+  const mid = h("b", { class: "bar-title" }, sec ? SECTIONS[sec].title : "");
+  const right = tab === "home" && !sec
+    ? h("span")
+    : h("a", { class: "iconbtn", href: "#/home", "aria-label": "Home" }, icon("home"));
+  $("bar").replaceChildren(left, mid, right);
 }
 
-let day = plannerToday();
-
-const updateCalendar = createCalendar($("dn"), selected => {
-  day = selected;
-  renderDay();
-});
-
-async function renderStars() {
-  const stars = await listStars();
-  $("sc").textContent = "Stars earned: " + stars.length;
-  const ul = $("sl");
-  ul.replaceChildren();
-  for (const s of stars) {
-    const li = document.createElement("li");
-    li.textContent = "\u2605 " + s.title + " (" +
-      new Date(s.awarded_at).toLocaleDateString("en-IE") + ")";
-    ul.append(li);
+async function route() {
+  if (!session) return;
+  const parts = location.hash.replace(/^#\/?/, "").split("/");
+  const tab = TABS.some(t => t.id === parts[0]) ? parts[0] : "home";
+  const sec = SECTIONS[parts[1]] && SECTIONS[parts[1]].tab === tab ? parts[1] : null;
+  document.body.className = "t-" + (sec || tab);
+  document.querySelectorAll(".tab").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
+  paintBar(tab, sec);
+  const page = h("div", { class: "page" });
+  $("view").replaceChildren(page);
+  window.scrollTo(0, 0);
+  try {
+    if (sec) await (VIEWS[sec] || soonView)(page, sec);
+    else await TAB_VIEWS[tab](page);
+  } catch (e) {
+    page.append(h("p", { class: "err pad" }, "Something went wrong: " + ((e && e.message) || e)));
   }
 }
 
-async function renderTasks() {
-  const ul = $("tl");
-  ul.replaceChildren();
-  for (const t of await listTasks(day)) {
-    const li = document.createElement("li");
-    const cb = document.createElement("input");
-    cb.type = "checkbox";
-    cb.checked = !!t.completed_at;
-    cb.onchange = async () => { await setDone(t, cb.checked); renderTasks(); renderStars(); };
-    const label = document.createElement("span");
-    label.textContent = " " + t.title + " ";
-    const mv = document.createElement("button");
-    mv.textContent = "Next day";
-    mv.onclick = async () => { await moveTask(t, addDays(day, 1)); renderTasks(); };
-    li.append(cb, label, mv);
-    ul.append(li);
-  }
+async function poll() {
+  if (!session) return;
+  try {
+    const due = (await listReminders()).filter(isDue);
+    badge.textContent = String(due.length);
+    badge.hidden = !due.length;
+    notifyDue(due);
+  } catch (e) {}
 }
 
-async function renderHabits() {
-  const ul = $("hl");
-  ul.replaceChildren();
-  const d = day;
-  const [habits, entries] = await Promise.all([listHabits(), entriesFor(d)]);
-  for (const h of habits.filter(x => isScheduled(x, d))) {
-    const e = entries.find(x => x.habit_id === h.id);
-    const li = document.createElement("li");
-    const done = document.createElement("button");
-    done.textContent = (e && e.status === "done" ? "Done: " : "") + h.name;
-    done.onclick = async () => {
-      await setEntry(h, d, e && e.status === "done" ? null : "done");
-      renderHabits(); renderStars();
-    };
-    const skip = document.createElement("button");
-    skip.textContent = e && e.status === "skipped" ? "Skipped (undo)" : "Skip";
-    skip.onclick = async () => {
-      await setEntry(h, d, e && e.status === "skipped" ? null : "skipped");
-      renderHabits();
-    };
-    li.append(done, skip);
-    ul.append(li);
-  }
-  const c = await weekSummary();
-  $("wk").textContent = "Last 7 days: " + c.done + " done, " + c.skipped +
-    " skipped, " + c.notDone + " not done, " + c.notScheduled + " not scheduled";
+function setSession(s) {
+  const same = (s && s.user.id) === (session && session.user.id);
+  session = s;
+  $("auth").hidden = !!s;
+  $("shell").hidden = !s;
+  if (!s) { document.body.className = "t-auth"; return; }
+  if (same && $("view").childNodes.length) return;
+  route();
+  poll();
 }
-
-async function renderGoals() {
-  const ul = $("gl");
-  ul.replaceChildren();
-  const names = { "2027": "2027", january: "January", personal: "Personal" };
-  for (const g of await listGoals()) {
-    const li = document.createElement("li");
-    const cb = document.createElement("input");
-    cb.type = "checkbox";
-    cb.checked = !!g.achieved_at;
-    cb.onchange = async () => { await setGoalDone(g, cb.checked); renderGoals(); renderStars(); };
-    const label = document.createElement("span");
-    label.textContent = " " + g.title + " (" + names[g.kind] + ")";
-    li.append(cb, label);
-    ul.append(li);
-  }
-}
-
-async function renderNotes() {
-  const ul = $("nl");
-  ul.replaceChildren();
-  for (const n of await listNotes()) {
-    const li = document.createElement("li");
-    const text = document.createElement("span");
-    text.textContent = n.body + " ";
-    const del = document.createElement("button");
-    del.textContent = "Delete";
-    del.onclick = async () => { await deleteNote(n.id); renderNotes(); };
-    li.append(text, del);
-    ul.append(li);
-  }
-}
-
-function renderDay() {
-  $("dl").textContent = day === plannerToday() ? "Today" : niceDate(day);
-  updateCalendar(day);
-  renderTasks();
-  renderHabits();
-}
-
-async function show() {
-  const { data: { session } } = await sb.auth.getSession();
-  $("f").hidden = !!session;
-  $("app").hidden = !session;
-  if (session) {
-    $("hi").textContent = "Signed in as " + session.user.email;
-    renderDay();
-    renderGoals();
-    renderNotes();
-    renderStars();
-  }
-}
-
-$("pd").onclick = () => { day = plannerShift(day, -1); renderDay(); };
-$("nd").onclick = () => { day = plannerShift(day, 1); renderDay(); };
-$("td").onclick = () => { day = plannerToday(); renderDay(); };
 
 $("f").onsubmit = async e => {
   e.preventDefault();
   $("msg").textContent = "Signing in...";
-  const { error } = await sb.auth.signInWithPassword({
-    email: $("email").value, password: $("pw").value });
+  const { error } = await sb.auth.signInWithPassword({ email: $("email").value.trim(), password: $("pw").value });
   $("msg").textContent = error ? "Could not sign in: " + error.message : "";
-  show();
 };
 
-$("tf").onsubmit = async e => {
-  e.preventDefault();
-  await addTask($("ttl").value.trim(), day);
-  $("ttl").value = "";
-  renderTasks();
-};
-
-$("hf").onsubmit = async e => {
-  e.preventDefault();
-  const days = [...document.querySelectorAll("#wd input:checked")].map(x => +x.value);
-  if (!days.length) { alert("Pick at least one day."); return; }
-  await addHabit($("hn").value.trim(), days);
-  $("hn").value = "";
-  renderHabits();
-};
-
-$("gf").onsubmit = async e => {
-  e.preventDefault();
-  await addGoal($("gt").value.trim(), $("gk").value);
-  $("gt").value = "";
-  renderGoals();
-};
-
-$("nf").onsubmit = async e => {
-  e.preventDefault();
-  await addNote($("nb").value.trim());
-  $("nb").value = "";
-  renderNotes();
-  renderStars();
-};
-
-$("ex").onclick = async () => {
-  $("msg").textContent = "Preparing your backup...";
-  try { await exportAll(); $("msg").textContent = "Backup downloaded."; }
-  catch (err) { $("msg").textContent = "Backup failed: " + err.message; }
-};
-
-$("out").onclick = async () => { await sb.auth.signOut(); show(); };
-show();
-import { initReminders } from "./notifcentre.js";
-initReminders();
-import { initWardrobe } from "./wardrobecentre.js";
-initWardrobe();
+buildTabs();
+registerSW();
+window.addEventListener("hashchange", route);
+sb.auth.onAuthStateChange((_event, s) => setTimeout(() => setSession(s), 0));
+sb.auth.getSession().then(({ data }) => setSession(data.session));
+setInterval(poll, 30000);
