@@ -36,11 +36,11 @@ function buildTabs() {
   $("tabs").replaceChildren(inner);
 }
 
-function paintBar(tab, sec, args) {
+function paintBar(tab, sec, args, editing) {
   let backHref = "#/" + tab;
   let backText = TABS.find(t => t.id === tab).label;
   if (sec && args.length) {
-    backHref = "#/" + tab + "/" + sec + (args.length > 1 ? "/" + args[0] : "");
+    backHref = editing ? "#/" + tab + "/" + sec : "#/" + tab + "/" + sec + (args.length > 1 ? "/" + args[0] : "");
     backText = "Back";
   }
   const left = sec
@@ -59,9 +59,13 @@ async function route() {
   const tab = TABS.some(t => t.id === parts[0]) ? parts[0] : "home";
   const sec = SECTIONS[parts[1]] && SECTIONS[parts[1]].tab === tab ? parts[1] : null;
   const args = sec ? parts.slice(2).filter(Boolean) : [];
+  const editing = sec === "journal" && args[0] === "edit";
   document.body.className = "t-" + (sec || tab);
   document.querySelectorAll(".tab").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
-  paintBar(tab, sec, args);
+  $("bar").hidden = editing;
+  $("tabs").hidden = editing;
+  $("shell").style.paddingBottom = editing ? "0" : "";
+  paintBar(tab, sec, args, editing);
   const page = h("div", { class: "page" });
   $("view").replaceChildren(page);
   window.scrollTo(0, 0);
