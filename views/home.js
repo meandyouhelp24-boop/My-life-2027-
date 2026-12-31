@@ -5,6 +5,8 @@ import { listHabits, entriesFor, isScheduled } from "../habits.js";
 import { weekSummary } from "../history.js";
 import { listReminders, isDue, dueTime } from "../reminders.js";
 import { listStars } from "../stars.js";
+import { listVision, getBackground } from "../vision.js";
+import { renderBoard } from "../boardview.js";
 
 const QUOTES = [
   "Small steps, taken often, build a whole new life.",
@@ -22,6 +24,23 @@ const QUOTES = [
 ];
 
 const stat = (label, value, sub) => h("div", { class: "stat" }, h("b", null, value), h("small", null, label + " " + sub));
+
+function heroText(greet, now, withPill) {
+  return h("div", { class: "cover-text" },
+    h("p", { class: "masthead" }, "MY LIFE 2027"),
+    h("span", { class: "script" }, greet),
+    h("h1", null, "Different lives. Different dreams. One beautiful journey."),
+    h("p", { class: "date" }, now.toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "long", year: "numeric" })),
+    withPill ? h("span", { class: "hb-pill" }, "Open my vision board \u2192") : null);
+}
+
+async function fillHero(slot, greet, now) {
+  const [items, bg] = await Promise.all([listVision(), getBackground()]);
+  if (!items.some(i => i.kind === "photo" && i.url)) return;
+  const canvas = h("div", { class: "canvas bg-" + bg });
+  renderBoard(canvas, items);
+  slot.replaceChildren(h("a", { class: "cover home-cover home-board", href: "#/me/goals/vision" }, canvas, heroText(greet, now, true)));
+}
 
 async function fill(glance, coming) {
   const d = localToday();
@@ -55,17 +74,15 @@ export async function homeView(root) {
   const grid = h("div", { class: "grid" });
   Object.entries(SECTIONS).filter(([id]) => id !== "settings")
     .forEach(([id, s], i) => grid.append(tile(id, s, i % 3 === 0 ? "wide" : "")));
+  const hero = h("div", null,
+    h("section", { class: "cover home-cover", style: "--cover:url('images/home.jpg');--c1:#C99B50;--c2:#D9B6A0" }, heroText(greet, now, false)));
   root.append(
-    h("section", { class: "cover home-cover", style: "--cover:url('images/home.jpg');--c1:#C99B50;--c2:#D9B6A0" },
-      h("div", { class: "cover-text" },
-        h("p", { class: "masthead" }, "MY LIFE 2027"),
-        h("span", { class: "script" }, greet),
-        h("h1", null, "Different lives. Different dreams. One beautiful journey."),
-        h("p", { class: "date" }, now.toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "long", year: "numeric" })))),
+    hero,
     h("div", { class: "pad" },
       h("div", { class: "card quote" }, QUOTES[dayOfYear % QUOTES.length], h("small", null, "Today's inspiration")),
       glance, coming,
       h("h2", { class: "sec-title" }, "Explore"),
       grid));
+  fillHero(hero, greet, now).catch(() => {});
   fill(glance, coming).catch(e => coming.append(h("p", { class: "err" }, "Could not load your day: " + e.message)));
 }
