@@ -3,26 +3,27 @@ import { SECTIONS } from "../sections.js";
 import { listPiggies, addPiggy, updatePiggy, deletePiggy } from "../piggy.js";
 
 const CSS = `
-.pg-card{background:#fffdf8;border-radius:26px;padding:18px;margin:16px 0;box-shadow:0 6px 22px rgba(53,75,59,.12);text-align:center}
-.pg-card h2{margin:0 0 8px;font-size:1.35rem}
+.pg-card{background:#fffdf8;border-radius:30px;padding:24px 16px;margin:18px 0;box-shadow:0 8px 28px rgba(53,75,59,.16);text-align:center}
+.pg-card h2{margin:0 0 10px;font-size:1.7rem}
 .pg-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
 .pg-chip{border:0;border-radius:999px;padding:6px 12px;background:#F4EBDD;color:#354B3B;font:inherit;font-size:.85rem}
-.pg-pig svg{width:100%;max-width:300px;height:auto;display:block;margin:6px auto}
+.pg-pig svg{width:100%;max-width:480px;height:auto;display:block;margin:10px auto}
 .pg-fill{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .pg-coin{opacity:0}
 .pg-coin.go{animation:pgdrop .8s ease-in}
 .pg-pig.shake svg{animation:pgshake .5s ease-in-out .5s;transform-origin:50% 90%}
 @keyframes pgshake{0%,100%{transform:rotate(0) translateX(0)}15%{transform:rotate(-4deg) translateX(-6px)}30%{transform:rotate(4deg) translateX(6px)}45%{transform:rotate(-3deg) translateX(-4px)}60%{transform:rotate(3deg) translateX(4px)}80%{transform:rotate(-1deg)}}
 @keyframes pgdrop{0%{transform:translateY(-6px);opacity:0}25%{opacity:1}100%{transform:translateY(30px);opacity:0}}
-.pg-big{font-size:1.25rem;font-weight:700;margin:4px 0}
+.pg-big{font-size:1.7rem;font-weight:700;margin:6px 0}
+.pg-to{font-size:1.4rem;color:#B5655A;font-weight:700;margin:0 0 14px}
 .pg-to{font-size:1.1rem;color:#B5655A;font-weight:700;margin:0 0 10px}
 .pg-to.ok{color:#354B3B}
 .pg-lab{font-size:.85rem;opacity:.75;margin:14px 0 6px}
 .pg-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.pg-coinbtn{width:62px;height:62px;border-radius:50%;border:3px solid #B8893F;background:radial-gradient(circle at 35% 30%,#F6DE97,#E0B04A);color:#5d4310;font:inherit;font-weight:700;box-shadow:0 3px 0 #B8893F}
+.pg-coinbtn{width:80px;height:80px;border-radius:50%;border:4px solid #B8893F;background:radial-gradient(circle at 35% 30%,#F6DE97,#E0B04A);color:#5d4310;font:inherit;font-size:1.3rem;font-weight:700;box-shadow:0 4px 0 #B8893F}
 .pg-coinbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #B8893F}
-.pg-step{border:2px dashed #C48F76;background:#F9ECE7;border-radius:16px;padding:12px 16px;font:inherit;font-weight:700;color:#354B3B}
-.pg-part{border:0;width:38px;height:38px;border-radius:50%;background:#F4EBDD;color:#354B3B;font:inherit;font-weight:700}
+.pg-step{border:3px dashed #C48F76;background:#F9ECE7;border-radius:20px;padding:18px 26px;font:inherit;font-size:1.4rem;font-weight:700;color:#354B3B}
+.pg-part{border:0;width:50px;height:50px;border-radius:50%;background:#F4EBDD;color:#354B3B;font:inherit;font-size:1.2rem;font-weight:700}
 .pg-part.on{background:#354B3B;color:#fff}
 .pg-custom{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
 .pg-custom input{width:110px;padding:10px;border-radius:12px;border:1px solid #d9c7a8;font:inherit}
