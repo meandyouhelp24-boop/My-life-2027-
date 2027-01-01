@@ -9,6 +9,19 @@
   if (typeof ART === "undefined") { fatal("journal-proto-art.js did not load. Check it is uploaded next to this page."); return; }
 
   const IMG = fabric.FabricImage || fabric.Image;
+  const PICS = [
+  ["img:c01194d7824378c8e8a39376941d688b.jpg", "Pink 1"],
+  ["img:c529afb16ad34ef07b97c5bd6419d12c.jpg", "Pink 2"],
+  ["img:d204f8c311bd314f1ea208aa5539965c.jpg", "Pink 3"],
+  ["img:fba9036adcc441a31443f85ebc0fbc6e.jpg", "Pink 4"]
+];
+const picCache = {};
+PICS.forEach(([id, label]) => {
+  BGS.push([id, label]);
+  const im = new Image();
+  im.onload = () => { picCache[id] = im; applyBg(); if (panelName === "paper") renderPanel(); };
+  im.src = id.slice(4);
+});
   const FONTS = ["Playfair Display", "Cormorant Garamond", "DM Sans", "Dancing Script", "Caveat", "Courier Prime"];
   const INKS = [PAL.ink, PAL.forest, PAL.sage, PAL.gold, PAL.rose, PAL.cream, "#FFFFFF", "#000000"];
   const EMOJI_FONT = '"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
@@ -50,6 +63,7 @@
     const vign = (a) => { const g = x.createRadialGradient(LW / 2, LH / 2, LH * 0.35, LW / 2, LH / 2, LH * 0.78); g.addColorStop(0, "rgba(120,90,50,0)"); g.addColorStop(1, "rgba(120,90,50," + a + ")"); x.fillStyle = g; x.fillRect(0, 0, LW, LH); };
     const fill = col => { x.fillStyle = col; x.fillRect(0, 0, LW, LH); };
     const line = (x1, y1, x2, y2, col, lw) => { x.strokeStyle = col; x.lineWidth = lw; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); };
+    if (name.indexOf("img:") === 0) { fill("#FFD6EA"); const im = picCache[name]; if (im) { const s = Math.max(LW / im.width, LH / im.height), dw = im.width * s, dh = im.height * s; x.drawImage(im, (LW - dw) / 2, (LH - dh) / 2, dw, dh); } return c; }
     if (name.indexOf("custom:") === 0) { fill(name.slice(7)); grain(2500, 0.07, "0,0,0"); vign(0.1); return c; }
     switch (name) {
       case "lined":
