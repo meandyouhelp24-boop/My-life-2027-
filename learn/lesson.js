@@ -1,6 +1,7 @@
 import { h, toast, guard, localToday, shiftDay } from "../ui.js";
 import * as store from "./store.js";
 import { animation, canSpeak, speak } from "./anim.js";
+import { videoBlock } from "./video.js";
 import { previewOn, lessonId, SEASON, isoDate } from "./schedule.js";
 
 const svgBox = html => { const d = document.createElement("div"); d.className = "ln-svg"; d.innerHTML = html; return d; };
@@ -44,7 +45,9 @@ export function renderLesson(o) {
   const story = card("Real life", null,
     h("div", { class: "ln-story" }, h("b", null, "Meet " + data.who), h("p", null, data.story)));
 
-  const anim = data.anim ? card("Watch", data.animTitle, animation(data.anim)) : null;
+  const watch = data.videos
+    ? card("Watch", data.videosTitle || "Watch and learn", videoBlock(data.videos))
+    : (data.anim ? card("Watch", data.animTitle, animation(data.anim)) : null);
 
   const steps = card("Visual guide \u00B7 swipe", data.stepsTitle,
     h("div", { class: "ln-snap" }, data.steps.map((st, i) => h("div", { class: "ln-scard" },
@@ -134,5 +137,5 @@ export function renderLesson(o) {
     : null;
   const disc = h("p", { class: "ln-src" }, "General guidance for learning, not medical advice. If something worries you, speak to a trusted adult, a pharmacist or a doctor.");
 
-  return [hero, strip, listen, pull, story, anim, steps, quiz, mist, challenge, reflect, fin, next, src, disc].filter(Boolean);
+  return [hero, strip, listen, pull, story, watch, steps, quiz, mist, challenge, reflect, fin, next, src, disc].filter(Boolean);
 }
