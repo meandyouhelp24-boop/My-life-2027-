@@ -2,7 +2,11 @@ import { niceDate } from "./dates.js";
 
 const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const monthLabel = new Intl.DateTimeFormat("en-IE", { month: "long", year: "numeric", timeZone: "UTC" });
+const STICKERS = ["🐄", "🎂", "🎀", "🦋", "💖", "🌸", "⭐", "🛍️", "💅", "✈️", "🏖️", "🎓", "🩺", "🍰", "🐾", "🎉", "💌", "🌈"];
+const KS = "ml27-cal-stickers";
 
+function loadStickers() { try { return JSON.parse(localStorage.getItem(KS)) || {}; } catch (e) { return {}; } }
+function saveStickers(m) { localStorage.setItem(KS, JSON.stringify(m)); }
 function dateKey(date) { return date.toISOString().slice(0, 10); }
 function shift(date, days) { const c = new Date(date); c.setUTCDate(c.getUTCDate() + days); return c; }
 function monday(date) { return shift(date, -((date.getUTCDay() + 6) % 7)); }
@@ -19,6 +23,7 @@ function button(text, cls, onClick) {
 export function createCalendar(before, onPick) {
   let mode = "week";
   let selected;
+  let stickers = loadStickers();
 
   const panel = document.createElement("section");
   panel.className = "cal";
@@ -33,7 +38,9 @@ export function createCalendar(before, onPick) {
   label.className = "cal-label";
   const grid = document.createElement("div");
   grid.className = "cal-grid";
-  panel.append(controls, label, grid);
+  const picker = document.createElement("div");
+  picker.className = "cal-picker";
+  panel.append(controls, label, grid, picker);
   before.before(panel);
 
   function step(dir) {
@@ -41,6 +48,28 @@ export function createCalendar(before, onPick) {
     if (mode === "week") d.setUTCDate(d.getUTCDate() + 7 * dir);
     else { d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + dir); }
     onPick(dateKey(d));
+  }
+
+  function setSticker(emoji) {
+    if (emoji) stickers[selected] = emoji; else delete stickers[selected];
+    saveStickers(stickers);
+    draw();
+  }
+
+  function drawPicker() {
+    picker.replaceChildren();
+    const title = document.createElement("p");
+    title.className = "cal-ptitle";
+    title.textContent = "Sticker for " + niceDate(selected);
+    const row = document.createElement("div");
+    row.className = "cal-stickers";
+    STICKERS.forEach(e => {
+      const b = button(e, "cal-pick" + (stickers[selected] === e ? " on" : ""), () => setSticker(e));
+      b.setAttribute("aria-label", "Sticker " + e);
+      row.append(b);
+    });
+    const clear = button("Remove", "chip", () => setSticker(null));
+    picker.append(title, row, clear);
   }
 
   function draw() {
@@ -64,12 +93,24 @@ export function createCalendar(before, onPick) {
     for (let i = 0; i < count; i++) {
       const current = shift(start, i);
       const key = dateKey(current);
-      const cell = button(String(current.getUTCDate()),
-        "cal-day" + (key === selected ? " on" : "") + (mode === "month" && current.getUTCMonth() !== date.getUTCMonth() ? " dim" : ""),
-        () => onPick(key));
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "cal-day" + (key === selected ? " on" : "") + (mode === "month" && current.getUTCMonth() !== date.getUTCMonth() ? " dim" : "") + (stickers[key] ? " has" : "");
+      const n = document.createElement("span");
+      n.className = "n";
+      n.textContent = String(current.getUTCDate());
+      cell.append(n);
+      if (stickers[key]) {
+        const s = document.createElement("span");
+        s.className = "stk";
+        s.textContent = stickers[key];
+        cell.append(s);
+      }
       cell.setAttribute("aria-label", niceDate(key));
+      cell.addEventListener("click", () => onPick(key));
       grid.append(cell);
     }
+    drawPicker();
   }
 
   return function update(date) { selected = date; draw(); };
