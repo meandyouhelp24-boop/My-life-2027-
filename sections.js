@@ -57,3 +57,4 @@ SECTIONS.skills.live = true;
 SECTIONS.experiences.live = true;
 SECTIONS.monthly.live = true;
 SECTIONS.growth.live = true;
+SECTIONS.garden.live = true;
