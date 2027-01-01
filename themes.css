@@ -160,3 +160,60 @@ html[data-theme='money'] body.t-money{--pic:url('3ce3e404e8769a16b0efbe77ae40b51
 html[data-theme='money'] body.t-goals{--pic:url('bb572c51ed1bb4fc5927246b54415032.jpg')}
 html[data-theme='money'] body.t-skills{--pic:url('e3a63a3824b0ac8c1377c94a598deb8b.jpg')}
 html[data-theme='money'] body.t-growth{--pic:url('721cd6b917b3ee5e71b4ebe2c7ed2d58.jpg')}
+/* ===== Pop pass: colours, emoji tabs, patterned tiles ===== */
+html[data-theme='pink']{--tabA:#FF7FBF;--tabB:#B99BFF;--cardA:#FFE1F0;--cardB:#EBDFFF;--inp:#FFE9F4}
+html[data-theme='leopard']{--tabA:#7A1F3D;--tabB:#C9793F;--cardA:#FBE3D6;--cardB:#F4CFC0;--inp:#FBE3D6}
+html[data-theme='money']{--tabA:#1B4D3E;--tabB:#C9A24B;--cardA:#FFF3CC;--cardB:#EFE1A8;--inp:#FFF3CC}
+
+/* Top bar */
+html[data-skin] .bar{background:linear-gradient(90deg,var(--tabA),var(--tabB));border-bottom:3px solid #fff}
+html[data-skin] .brand{color:#fff;text-shadow:-2px 0 #7A1650,2px 0 #7A1650,0 -2px #7A1650,0 2px #7A1650,0 4px 0 rgba(0,0,0,.25)}
+html[data-skin] .bar-title,html[data-skin] .back{color:#fff}
+html[data-skin] .iconbtn{background:linear-gradient(135deg,var(--cardA),var(--cardB));border:2px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+
+/* Bottom bar with big emoji */
+html[data-skin] #shell{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+html[data-skin] .tabs{background:linear-gradient(90deg,var(--tabA),var(--tabB));border-top:3px solid #fff;border-radius:26px 26px 0 0;box-shadow:0 -6px 18px rgba(0,0,0,.2)}
+html[data-skin] .tab{color:#fff;font-weight:700;font-size:.74rem;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+html[data-skin] .tab.on{color:#fff}
+html[data-skin] .tab .ico{width:58px;height:42px;border-radius:21px}
+html[data-skin] .tab .ico svg{display:none}
+html[data-skin] .tab .ico::before{font-size:1.9rem;line-height:1;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+html[data-skin] .tabs-in .tab:nth-child(1) .ico::before{content:'🏡'}
+html[data-skin] .tabs-in .tab:nth-child(2) .ico::before{content:'🗓️'}
+html[data-skin] .tabs-in .tab:nth-child(3) .ico::before{content:'📚'}
+html[data-skin] .tabs-in .tab:nth-child(4) .ico::before{content:'🎨'}
+html[data-skin] .tabs-in .tab:nth-child(5) .ico::before{content:'💖'}
+html[data-skin] .tab.on .ico{background:rgba(255,255,255,.92);box-shadow:0 4px 0 rgba(0,0,0,.2);transform:translateY(-6px) scale(1.1)}
+
+/* Coloured pills, chips, boxes and cards (no more white) */
+html[data-skin] .seg{background:linear-gradient(90deg,var(--cardA),var(--cardB));border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+html[data-skin] .seg button{color:var(--ink);font-weight:700}
+html[data-skin] .seg button.on{background:linear-gradient(90deg,var(--tabA),var(--tabB));color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+html[data-skin] .chip,html[data-skin] .pick span{background:linear-gradient(135deg,var(--cardA),var(--cardB));border:2px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.1);font-weight:700}
+html[data-skin] .chip.on,html[data-skin] .pick input:checked+span{background:linear-gradient(90deg,var(--tabA),var(--tabB));color:#fff}
+html[data-skin] input:not([type=checkbox]):not([type=file]),html[data-skin] select,html[data-skin] textarea{background:var(--inp);border:2px solid var(--tabA)}
+html[data-skin] .card:not(.quote),html[data-skin] .stat,html[data-skin] .star-card{background:linear-gradient(135deg,var(--cardA),var(--cardB))}
+html[data-skin] .btn.ghost{background:linear-gradient(135deg,var(--cardA),var(--cardB));border:2px solid #fff;font-weight:700}
+html[data-skin] .cal-day:not(.on){background:var(--inp)}
+
+/* Patterned tiles with big emoji (same size as before) */
+html[data-skin] .tile::before{display:none}
+html[data-skin] .tile{border:3px solid #fff;color:var(--ink);box-shadow:0 7px 0 rgba(0,0,0,.14),0 14px 22px rgba(0,0,0,.16)}
+html[data-skin] .tile-text{width:100%;background:rgba(255,255,255,.92);border-radius:18px;padding:.55rem .8rem;text-shadow:none}
+html[data-skin] .tile h3{color:var(--forest)}
+html[data-skin] .tile p{color:var(--ink);opacity:1}
+html[data-skin] .tile::after{position:absolute;top:.3rem;right:.6rem;font-size:3rem;line-height:1;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 4px 0 rgba(0,0,0,.2));transform:rotate(8deg)}
+html[data-skin] .tile:nth-child(5n+1){background:#FF8FC4 radial-gradient(circle,#fff 0 6px,transparent 7px) 0 0/30px 30px}
+html[data-skin] .tile:nth-child(5n+1)::after{content:'🎀'}
+html[data-skin] .tile:nth-child(5n+2){background:#7FE0BC radial-gradient(circle,#fff 0 6px,transparent 7px) 0 0/28px 28px}
+html[data-skin] .tile:nth-child(5n+2)::after{content:'🌿'}
+html[data-skin] .tile:nth-child(5n+3){background:#2A2018 radial-gradient(ellipse at 50% 100%,transparent 0 52%,rgba(232,190,90,.6) 54% 62%,transparent 64%) 0 0/26px 18px}
+html[data-skin] .tile:nth-child(5n+3)::after{content:'💰'}
+html[data-skin] .tile:nth-child(5n+4){background:repeating-linear-gradient(60deg,#fff 0 12px,#1A1A1A 12px 22px)}
+html[data-skin] .tile:nth-child(5n+4)::after{content:'🦓'}
+html[data-skin] .tile:nth-child(5n+5){background:#E3D4FF radial-gradient(circle,#FF9FC2 0 5px,#FFD84D 5px 8px,transparent 9px) 0 0/40px 40px}
+html[data-skin] .tile:nth-child(5n+5)::after{content:'🌸'}
+
+/* Calmer bubbly backgrounds for Home and Today */
+html[data-theme='pink'] body.t-home::before,html[data-theme='pink'] body.t-today::before{background-image:radial-gradient(circle,rgba(255,255,255,.75) 0 7px,transparent 8px),linear-gradient(160deg,#FFC2DC,#E3D4FF 55%,#FFE7A8);background-size:46px 46px,cover;background-repeat:repeat,no-repeat}
