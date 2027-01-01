@@ -7,7 +7,7 @@ import { listReminders, isDue, dueTime } from "../reminders.js";
 import { listStars } from "../stars.js";
 import { listVision, getBackground } from "../vision.js";
 import { renderBoard } from "../boardview.js";
-import { practiceSection } from "./Practice.js";
+import { practiceSection } from "./practice.js";
 
 const QUOTES = [
   "Small steps, taken often, build a whole new life.",
