@@ -13,9 +13,10 @@ import { journalView } from "./views/journal.js";
 import { progressView } from "./views/progress.js";
 import { settingsView } from "./views/settings.js";
 import { skillsView } from "./views/skills.js";
+import { moneyView } from "./views/money.js";
 
 const $ = id => document.getElementById(id);
-const VIEWS = { wardrobe: wardrobeView, goals: goalsView, journal: journalView, progress: progressView, settings: settingsView, skills: skillsView };
+const VIEWS = { wardrobe: wardrobeView, goals: goalsView, journal: journalView, progress: progressView, settings: settingsView, skills: skillsView, money: moneyView };
 const TAB_VIEWS = {
   home: homeView,
   today: todayView,
