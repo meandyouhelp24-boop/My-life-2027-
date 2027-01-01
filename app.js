@@ -17,7 +17,7 @@ import { moneyView } from "./views/money.js";
 import { experiencesView } from "./views/experiences.js";
 
 const $ = id => document.getElementById(id);
-const VIEWS = { wardrobe: wardrobeView, goals: goalsView, journal: journalView, progress: progressView, settings: settingsView, skills: skillsView, money: moneyView };
+const VIEWS = { wardrobe: wardrobeView, goals: goalsView, journal: journalView, progress: progressView, settings: settingsView, skills: skillsView, money: moneyView, experiences: experiencesView };
 const TAB_VIEWS = {
   home: homeView,
   today: todayView,
