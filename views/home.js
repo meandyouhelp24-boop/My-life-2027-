@@ -7,6 +7,7 @@ import { listReminders, isDue, dueTime } from "../reminders.js";
 import { listStars } from "../stars.js";
 import { listVision, getBackground } from "../vision.js";
 import { renderBoard } from "../boardview.js";
+import { practiceSection } from "./practice.js";
 
 const QUOTES = [
   "Small steps, taken often, build a whole new life.",
@@ -72,7 +73,7 @@ export async function homeView(root) {
   const glance = h("section", { class: "glance" });
   const coming = h("section", { class: "card" }, h("h2", null, "Coming up"), h("p", { class: "hint" }, "Loading..."));
   const grid = h("div", { class: "grid" });
-  Object.entries(SECTIONS).filter(([id]) => id !== "settings")
+  Object.entries(SECTIONS).filter(([id, s]) => id !== "settings" && s.tab !== "learn")
     .forEach(([id, s], i) => grid.append(tile(id, s, i % 3 === 0 ? "wide" : "")));
   const hero = h("div", null,
     h("section", { class: "cover home-cover", style: "--cover:url('images/home.jpg');--c1:#C99B50;--c2:#D9B6A0" }, heroText(greet, now, false)));
@@ -81,6 +82,7 @@ export async function homeView(root) {
     h("div", { class: "pad" },
       h("div", { class: "card quote" }, QUOTES[dayOfYear % QUOTES.length], h("small", null, "Today's inspiration")),
       glance, coming,
+      practiceSection(root, homeView),
       h("h2", { class: "sec-title" }, "Explore"),
       grid));
   fillHero(hero, greet, now).catch(() => {});
