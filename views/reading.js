@@ -2,7 +2,7 @@ import { h, cover, chips, guard, toast, localToday } from "../ui.js";
 import { SECTIONS } from "../sections.js";
 import { searchPhotos, trackDownload, SOURCE_URL } from "../photosearch.js";
 import { PEOPLE } from "../learn/people.js";
-import { getLevel, setLevel, logRows, saveLog, fetchPassage } from "../reading.js";
+import { getLevel, setLevel, logRows, saveLog, fetchPassage } from "../reading.js";import { bookCard } from "./bookweek.js";
 
 const DAY = 86400000;
 const utc = s => Date.parse(s + "T00:00:00Z");
@@ -97,6 +97,7 @@ export async function readingView(root) {
       h("button", { type: "button", class: "btn", onclick: guard(async () => { await save(); toast("Saved."); await draw(); }) }, "I have read it. Save"),
       h("p", { class: "hint" }, rows.some(r => r.day === today || (level === "simple" && r.kind === "person" && r.day === mondayOf(today))) ? "Saved for this reading." : "")));
 
+        body.append(bookCard(level, mondayOf(today), rows, draw));
     const past = rows.filter(r => r.note).slice(0, 15);
     if (past.length) {
       body.append(h("details", { class: "sheet" }, h("summary", { class: "btn ghost small" }, "My past notes"),
