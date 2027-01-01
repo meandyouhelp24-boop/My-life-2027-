@@ -54,3 +54,4 @@ export const SECTIONS = {
     intro: "Sign out or download a backup of your data." }
 };
 SECTIONS.skills.live = true;
+SECTIONS.experiences.live = true;
