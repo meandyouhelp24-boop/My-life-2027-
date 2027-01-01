@@ -7,6 +7,8 @@ import { listReminders, isDue, dueTime } from "../reminders.js";
 import { listStars } from "../stars.js";
 import { listVision, getBackground } from "../vision.js";
 import { renderBoard } from "../boardview.js";
+import { listTags } from "../tags.js";
+import { carousel } from "../carousel.js";
 import { practiceSection } from "./practice.js";
 
 const QUOTES = [
@@ -24,6 +26,8 @@ const QUOTES = [
   "Your dreams are allowed to take their time."
 ];
 
+const PALETTE = [["#C99B50", "#D9B6A0"], ["#354B3B", "#87977A"], ["#C48F76", "#8A7A6A"], ["#6F8264", "#D9B6A0"]];
+
 const stat = (label, value, sub) => h("div", { class: "stat" }, h("b", null, value), h("small", null, label + " " + sub));
 
 function heroText(greet, now, withPill) {
@@ -35,12 +39,29 @@ function heroText(greet, now, withPill) {
     withPill ? h("span", { class: "hb-pill" }, "Open my vision board \u2192") : null);
 }
 
+function tagSlide(text, n) {
+  const c = PALETTE[n % PALETTE.length];
+  return h("a", { class: "cover home-cover", href: "#/me", style: "--c1:" + c[0] + ";--c2:" + c[1] },
+    h("div", { class: "cover-text" },
+      h("p", { class: "masthead" }, "MY LIFE 2027"),
+      h("span", { class: "script" }, "Remember"),
+      h("h1", null, text)));
+}
+
 async function fillHero(slot, greet, now) {
-  const [items, bg] = await Promise.all([listVision(), getBackground()]);
-  if (!items.some(i => i.kind === "photo" && i.url)) return;
-  const canvas = h("div", { class: "canvas bg-" + bg });
-  renderBoard(canvas, items);
-  slot.replaceChildren(h("a", { class: "cover home-cover home-board", href: "#/me/goals/vision" }, canvas, heroText(greet, now, true)));
+  const [items, bg, tags] = await Promise.all([listVision(), getBackground(), listTags().catch(() => [])]);
+  const hasBoard = items.some(i => i.kind === "photo" && i.url);
+  if (!hasBoard && !tags.length) return;
+  const slides = [];
+  if (hasBoard) {
+    const canvas = h("div", { class: "canvas bg-" + bg });
+    renderBoard(canvas, items);
+    slides.push(h("a", { class: "cover home-cover home-board", href: "#/me/goals/vision" }, canvas, heroText(greet, now, true)));
+  } else {
+    slides.push(slot.firstChild);
+  }
+  tags.forEach((t, n) => slides.push(tagSlide(t.text, n)));
+  slot.replaceChildren(carousel(slides));
 }
 
 async function fill(glance, coming) {
