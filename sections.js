@@ -56,3 +56,4 @@ export const SECTIONS = {
 SECTIONS.skills.live = true;
 SECTIONS.experiences.live = true;
 SECTIONS.monthly.live = true;
+SECTIONS.growth.live = true;
