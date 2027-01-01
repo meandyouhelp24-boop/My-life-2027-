@@ -3,7 +3,8 @@ import { h } from './ui.js';
 export const THEMES = [
   { id: 'classic', name: 'Classic' },
   { id: 'pink', name: 'Sticker Pink' },
-  { id: 'leopard', name: 'Warm Leopard' }
+    { id: 'leopard', name: 'Warm Leopard' },
+  { id: 'money', name: 'Money' }
 ];
 const KT = 'ml27-theme';
 export const getTheme = () => localStorage.getItem(KT) || 'classic';
