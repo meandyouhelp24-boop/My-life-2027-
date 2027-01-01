@@ -1,35 +1,37 @@
 <!DOCTYPE html>
-<html lang="en-IE">
+<html lang='en-IE'>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#354B3B">
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<meta name='theme-color' content='#354B3B'>
 <title>MY LIFE 2027</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Fredoka:wght@500;600;700&family=Modak&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='styles.css'>
+<link rel='stylesheet' href='themes.css'>
 </head>
 <body>
-<div id="auth" class="auth" hidden>
-  <div class="auth-card">
-    <span class="script">Welcome back</span>
+<div id='auth' class='auth' hidden>
+  <div class='auth-card'>
+    <span class='script'>Welcome back</span>
     <h1>MY LIFE 2027</h1>
-    <p class="hint">Different lives. Different dreams. One beautiful journey.</p>
-    <form id="f">
-      <input id="email" type="email" placeholder="Email" autocomplete="username" required>
-      <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
-      <button class="btn">Sign in</button>
+    <p class='hint'>Different lives. Different dreams. One beautiful journey.</p>
+    <form id='f'>
+      <input id='email' type='email' placeholder='Email' autocomplete='username' required>
+      <input id='pw' type='password' placeholder='Password' autocomplete='current-password' required>
+      <button class='btn'>Sign in</button>
     </form>
-    <p id="msg" class="hint"></p>
+    <p id='msg' class='hint'></p>
   </div>
 </div>
-<div id="shell" hidden>
-  <header id="bar" class="bar"></header>
-  <main id="view"></main>
-  <nav id="tabs" class="tabs"></nav>
+<div id='shell' hidden>
+  <header id='bar' class='bar'></header>
+  <main id='view'></main>
+  <nav id='tabs' class='tabs'></nav>
 </div>
-<div id="toast" class="toast" hidden></div>
-<script type="module" src="app.js"></script>
+<div id='toast' class='toast' hidden></div>
+<script type='module' src='theme-boot.js'></script>
+<script type='module' src='app.js'></script>
 </body>
 </html>
