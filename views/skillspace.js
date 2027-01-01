@@ -1,13 +1,14 @@
-import { h, cover, segments, guard } from "../ui.js";
+import { h, segments, guard } from "../ui.js";
 import { SECTIONS } from "../sections.js";
 import { PRESETS } from "../skillpresets.js";
 import { progressBar, pctOf, statusChip, fmtDate } from "../widgets.js";
 import { STATUSES, getSkill, deleteSkill, listTechniques, addTechnique, setTechniqueDone, deleteTechnique,
-  listSkillNotes, addSkillNote, deleteSkillNote, listProjects, projectProgress, addProject } from "../skills.js";
+  listSkillNotes, addSkillNote, deleteSkillNote, listProjects, projectProgress, addProject, coverMap } from "../skills.js";
+import { coverPicker, loadCoverCss, creditLine, skillCover } from "./coverpicker.js";
 
 const stat = (label, value) => h("div", { class: "stat" }, h("b", null, value), h("small", null, label));
 
-async function overview(p, skill, preset) {
+async function overview(p, skill, preset, redraw) {
   const [tech, projects] = await Promise.all([listTechniques(skill.id), listProjects(skill.id)]);
   const done = tech.filter(t => t.done_at).length;
   p.append(
@@ -17,6 +18,8 @@ async function overview(p, skill, preset) {
       stat("techniques practised", done + "/" + tech.length),
       stat("projects", String(projects.length)),
       stat("completed", String(projects.filter(x => x.status === "completed").length))),
+    h("details", { class: "sheet" }, h("summary", { class: "btn ghost small" }, "Change cover picture"),
+      coverPicker(skill, row => { Object.assign(skill, row); redraw(); })),
     preset ? h("div", { class: "card" }, h("h2", null, "Materials and equipment"), h("ul", null, preset.materials.map(m => h("li", null, m)))) : null,
     preset ? h("div", { class: "card" }, h("h2", null, "How to begin"), h("ol", null, preset.steps.map(m => h("li", null, m)))) : null,
     h("button", { type: "button", class: "btn ghost small", onclick: guard(async () => {
@@ -112,13 +115,20 @@ async function notes(p, skill) {
 }
 
 export async function skillSpace(root, skillId) {
+  loadCoverCss();
   const skill = await getSkill(skillId);
   const preset = PRESETS[skill.preset] || null;
+  const head = h("div");
+  const redraw = async () => {
+    const m = await coverMap([skill]);
+    head.replaceChildren(skillCover(skill, m.get(skill.id), SECTIONS.skills), creditLine(skill));
+  };
+  await redraw();
   const seg = segments([
-    { label: "Overview", render: p => overview(p, skill, preset) },
+    { label: "Overview", render: p => overview(p, skill, preset, redraw) },
     { label: "Techniques", render: p => techniques(p, skill) },
     { label: "Projects", render: p => projects(p, skill) },
     { label: "Notes", render: p => notes(p, skill) }]);
-  root.append(cover({ ...SECTIONS.skills, title: skill.name, tag: skill.category }), h("div", { class: "pad" }, seg));
+  root.append(head, h("div", { class: "pad" }, seg));
   seg.open(0);
 }
