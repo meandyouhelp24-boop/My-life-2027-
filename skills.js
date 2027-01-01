@@ -29,7 +29,7 @@ async function photoPaths(projectIds) {
 
 export async function deleteSkill(skill) {
   const ids = check(await tbl("projects").select("id").eq("skill_id", skill.id)).map(p => p.id);
-  const paths = await photoPaths(ids);
+    const paths = (await photoPaths(ids)).concat(skill.cover_path ? [skill.cover_path] : []);
   check(await tbl("skills").delete().eq("id", skill.id));
   await removePhotos(BUCKET, paths);
 }
@@ -91,4 +91,21 @@ export async function addProjectPhoto(projectId, kind, caption, file) {
 export async function deleteProjectPhoto(ph) {
   check(await tbl("project_photos").delete().eq("id", ph.id));
   await removePhotos(BUCKET, [ph.path]);
+}
+
+export async function setCover(skill, patch) {
+  const base = { cover_src: null, cover_credit: null, cover_credit_url: null, cover_path: null };
+  const row = check(await tbl("skills").update({ ...base, ...patch }).eq("id", skill.id).select().single());
+  if (skill.cover_path && skill.cover_path !== row.cover_path) await removePhotos(BUCKET, [skill.cover_path]);
+  return row;
+}
+
+export async function uploadCover(file) {
+  return uploadPhoto(BUCKET, file);
+}
+
+export async function coverMap(list) {
+  const paths = list.map(s => s.cover_path).filter(Boolean);
+  const urls = await signedUrls(BUCKET, paths);
+  return new Map(list.map(s => [s.id, s.cover_path ? (urls.get(s.cover_path) || null) : (s.cover_src || null)]));
 }
