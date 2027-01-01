@@ -11,6 +11,8 @@ const CSS = `
 .pg-fill{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .pg-coin{opacity:0}
 .pg-coin.go{animation:pgdrop .8s ease-in}
+.pg-pig.shake svg{animation:pgshake .5s ease-in-out .5s;transform-origin:50% 90%}
+@keyframes pgshake{0%,100%{transform:rotate(0) translateX(0)}15%{transform:rotate(-4deg) translateX(-6px)}30%{transform:rotate(4deg) translateX(6px)}45%{transform:rotate(-3deg) translateX(-4px)}60%{transform:rotate(3deg) translateX(4px)}80%{transform:rotate(-1deg)}}
 @keyframes pgdrop{0%{transform:translateY(-6px);opacity:0}25%{opacity:1}100%{transform:translateY(30px);opacity:0}}
 .pg-big{font-size:1.25rem;font-weight:700;margin:4px 0}
 .pg-to{font-size:1.1rem;color:#B5655A;font-weight:700;margin:0 0 10px}
