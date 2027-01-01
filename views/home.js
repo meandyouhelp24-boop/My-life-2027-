@@ -9,6 +9,7 @@ import { listVision, getBackground } from "../vision.js";
 import { renderBoard } from "../boardview.js";
 import { listTags } from "../tags.js";
 import { carousel } from "../carousel.js";
+import { verseCard } from "../verse.js";
 import { practiceSection } from "./practice.js";
 
 const QUOTES = [
@@ -102,6 +103,7 @@ export async function homeView(root) {
     hero,
     h("div", { class: "pad" },
       h("div", { class: "card quote" }, QUOTES[dayOfYear % QUOTES.length], h("small", null, "Today's inspiration")),
+            verseCard(dayOfYear),
       glance, coming,
       practiceSection(root, homeView),
       h("h2", { class: "sec-title" }, "Explore"),
