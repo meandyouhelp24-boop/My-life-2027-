@@ -1,6 +1,6 @@
 import { h, toast } from "../ui.js";
 import { saveLog } from "../reading.js";
-import { WEEKS } from "../learn/bookweeks.js";
+import { WEEKS } from "../bookweeks.js";
 
 const DAY = 86400000;
 const utc = s => Date.parse(s + "T00:00:00Z");
@@ -35,7 +35,14 @@ export function bookCard(level, monday, rows, redraw) {
     try { await saveLog(monday, "book", "Atomic Habits: " + w.t, n + 1, v); toast("Saved."); await redraw(); }
     catch (e) { toast("Saved on this phone."); }
   };
-  return h("div", { class: "bk card" },
+    const PICS = {
+    pink: ["0f60291ece39972424ced36c69f4f93a", "13c463e91af70a7ba54a852c47d33bc0", "15bda869cf9b23b0823496aabd4c8882", "164da44526e1b3eb9ea460f79850b7d0", "16557deae2c80bd3ad1b61f790ccb15e", "18e7792ad3e650fd26b2fad672e2c257", "18fdd91bfd49dbd712448daf2e41dc3c", "2365d86c6ee17437cffbb5e832e23b10", "3277f9e7d0e72b5581ab8d8a1a0ceece", "393be4f06c64ec34b400a4da39fff329", "41ba0e71cecdaff6ec07462d6f314c4e", "51203a2d8bca79f16c66b334a37a8f98"],
+    leopard: ["5dbbd905c3ddc40564dd36748120be4b", "5fc9f25e14d2494e5e6f82734269bc3f", "6448bbb369da2236914909188a03a925", "653da80ddd2f8b64eee4180f0610667c", "6a03b3a8d5ee7ac80e6c899c149a6ac5", "6d5558388216589b81bb59d278980c1b", "77d5f6ddf43c7ffcfab19477c53f031c", "87b1f803d8e3e4526713ebb5a81439c8", "885d9383097c4934c0fe25a69ea29817", "8beedd03e544bb7d93f67d8befd59cc4", "a7f56fb3d926bfa576cbe42a531dc380", "adc7b462b6cb0c1ba3202f24b3005d7d"],
+    money: ["b25e11bca1159b57b857f320054ad8f6", "bb47924cf61802f51e80ca15f8da4760", "bc3df599326db985b9b91688e64f4cc0", "be46b9bc8f931f5792f688e8f5445bb1", "c01194d7824378c8e8a39376941d688b", "c529afb16ad34ef07b97c5bd6419d12c", "cffd0c8b11677ade5cabe607834a9098", "d02e4d48c5251cab3589c678da738dd8", "d1fe474ba5aee062353302cf8b4baf97", "d204f8c311bd314f1ea208aa5539965c", "d5dea33d8673c1aac43d523aead935cb", "d9c5426ecc8e5f9bdc07f050b8611331"]
+  };
+  const list = PICS[document.documentElement.dataset.theme];
+  const bg = list ? "background-image:url('" + list[n] + ".jpg')" : "";
+  return h("div", { class: "bk card", style: bg },
     h("span", { class: "script" }, "Book of the week \u00B7 Week " + (n + 1) + " of " + WEEKS.length),
     h("h2", null, w.t),
     h("p", { class: "hint" }, "Ideas from Atomic Habits by James Clear, in our own words"),
