@@ -16,9 +16,10 @@ import { skillsView } from "./views/skills.js";
 import { moneyView } from "./views/money.js";
 import { experiencesView } from "./views/experiences.js";
 import { monthlyView } from "./views/monthly.js";
+import { readingView } from "./views/reading.js";
 
 const $ = id => document.getElementById(id);
-const VIEWS = { wardrobe: wardrobeView, goals: goalsView, journal: journalView, progress: progressView, settings: settingsView, skills: skillsView, money: moneyView, experiences: experiencesView, monthly: monthlyView };
+const VIEWS = { wardrobe: wardrobeView, goals: goalsView, journal: journalView, progress: progressView, settings: settingsView, skills: skillsView, money: moneyView, experiences: experiencesView, monthly: monthlyView, growth: readingView };
 const TAB_VIEWS = {
   home: homeView,
   today: todayView,
