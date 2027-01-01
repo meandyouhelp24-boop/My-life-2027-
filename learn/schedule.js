@@ -14,7 +14,6 @@ export const JOURNEYS = {
   education: { title: "Education", section: "lifeskills", day: 4, kind: "core", mins: 5 },
   organisation: { title: "Organisation", section: "lifeskills", day: 4, kind: "core", mins: 5 },
   monthly: { title: "Monthly Discovery", section: "monthly", day: 4, kind: "mini", mins: 2 },
-  skills: { title: "My Skills Studio", section: "skills", day: 5, kind: "core", mins: 5 },
   garden: { title: "My Little Garden", section: "garden", day: 5, kind: "core", mins: 5 },
   experiences: { title: "My Experiences", section: "experiences", day: 5, kind: "mini", mins: 2 }
 };
