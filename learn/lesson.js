@@ -1,8 +1,8 @@
-import { h, toast, guard, localToday, shiftDay } from "../ui.js";
+import { h, toast, guard } from "../ui.js";
 import * as store from "./store.js";
 import { animation, canSpeak, speak } from "./anim.js";
 import { videoBlock } from "./video.js";
-import { previewOn, lessonId, SEASON, isoDate } from "./schedule.js";
+import { lessonId, SEASON } from "./schedule.js";
 
 const svgBox = html => { const d = document.createElement("div"); d.className = "ln-svg"; d.innerHTML = html; return d; };
 const card = (kick, title, ...kids) => h("section", { class: "ln-card" },
@@ -10,12 +10,10 @@ const card = (kick, title, ...kids) => h("section", { class: "ln-card" },
   title ? h("h2", { class: "ln-h2" }, title) : null, ...kids);
 
 export function renderLesson(o) {
-  const { journey, jid, week, data, colors, unlock, doneWeeks } = o;
+  const { journey, jid, week, data, colors, doneWeeks } = o;
   const row = o.row || {};
   const lid = lessonId(jid, week);
   const cur = { done: !!row.done, note: row.note || "", answers: row.answers || {} };
-  const today = localToday();
-  const start = isoDate(unlock);
 
   const save = async patch => {
     await store.saveProgress(lid, patch);
@@ -75,38 +73,9 @@ export function renderLesson(o) {
   const mist = card("Watch out", "Common mistakes",
     h("div", { class: "ln-mist" }, data.mist.map(m => h("div", null, h("b", null, m[0]), m[1]))));
 
-  const days = Array.from({ length: 7 }, (_, k) => shiftDay(start, k));
-  const goal = data.challenge.goal;
-  const bar = h("i");
-  const msg = h("p", { class: "ln-wl" });
-  const dayBtns = days.map(d => {
-    const b = h("button", { type: "button", class: "ln-day" },
-      h("small", null, new Date(d + "T12:00:00").toLocaleDateString("en-IE", { weekday: "narrow" })),
-      h("b", null, String(Number(d.slice(8)))));
-    b.addEventListener("click", guard(async () => {
-      if (d > today && !previewOn()) return;
-      const set = { ...(cur.answers.days || {}) };
-      if (set[d]) delete set[d]; else set[d] = true;
-      await save({ answers: { ...cur.answers, days: set } });
-      paintDays();
-    }));
-    return b;
-  });
-  const paintDays = () => {
-    const set = cur.answers.days || {};
-    let n = 0;
-    days.forEach((d, i) => {
-      const on = !!set[d];
-      if (on) n++;
-      dayBtns[i].classList.toggle("on", on);
-      dayBtns[i].disabled = d > today && !previewOn();
-    });
-    bar.style.width = Math.min(100, Math.round(n / goal * 100)) + "%";
-    msg.textContent = n + " of " + goal + " days" + (n >= goal ? " \u2014 challenge complete \u2B50" : "");
-  };
   const challenge = card("This week's challenge", data.challenge.text,
-    h("div", { class: "ln-days" }, dayBtns), h("div", { class: "ln-bar" }, bar), msg);
-  paintDays();
+    h("p", { class: "ln-wl" }, "You tick this off every day in Home, under My daily practice."),
+    h("a", { class: "btn ghost small", href: "#/home" }, "Go to my daily practice"));
 
   const note = h("textarea", { class: "ln-note", rows: "4", maxlength: "2000", placeholder: "Write here. Only you can see this." });
   note.value = cur.note;
