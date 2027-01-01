@@ -24,7 +24,7 @@ const TAB_VIEWS = {
   today: todayView,
   learn: r => hubView(r, "learn"),
   create: r => hubView(r, "create"),
-  me: r => hubView(r, "me")
+    me: r => settingsView(r)
 };
 let session = null;
 let badge = null;
