@@ -2,6 +2,7 @@ import { h, guard, localToday, shiftDay } from "../ui.js";
 import { CONTENT } from "../learn/content.js";
 import * as sch from "../learn/schedule.js";
 import * as store from "../learn/store.js";
+import { SECTIONS } from "../sections.js";
 
 function loadCss() {
   if (document.getElementById("ln-css")) return;
