@@ -3,7 +3,7 @@ export const TABS = [
   { id: "today", label: "Today", icon: "today" },
   { id: "learn", label: "Learn", icon: "learn" },
   { id: "create", label: "Create", icon: "create" },
-  { id: "me", label: "Me", icon: "me" }
+  { id: "me", label: "Settings", icon: "me" }
 ];
 
 export const HUBS = {
