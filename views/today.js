@@ -6,6 +6,7 @@ import { weekSummary } from "../history.js";
 import { createCalendar } from "../calendar.js";
 import { listReminders, isDue, dueTime, addReminder, updateReminder, deleteReminder, dismiss, snooze, snoozeTomorrow } from "../reminders.js";
 import { enableAlerts } from "../alerts.js";
+import { choresSeg } from "./chores.js";
 
 let day = localToday();
 const label = d => (d === localToday() ? "Today" : niceDate(d));
@@ -152,6 +153,7 @@ export async function todayView(root) {
   day = localToday();
   const seg = segments([
     { label: "Tasks", render: tasksSeg },
+    { label: "Chores", render: choresSeg },
     { label: "Habits", render: habitsSeg },
     { label: "Calendar", render: calendarSeg },
     { label: "Reminders", render: remindersSeg }]);
