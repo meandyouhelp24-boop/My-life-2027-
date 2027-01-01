@@ -217,3 +217,36 @@ html[data-skin] .tile:nth-child(5n+5)::after{content:'🌸'}
 
 /* Calmer bubbly backgrounds for Home and Today */
 html[data-theme='pink'] body.t-home::before,html[data-theme='pink'] body.t-today::before{background-image:radial-gradient(circle,rgba(255,255,255,.75) 0 7px,transparent 8px),linear-gradient(160deg,#FFC2DC,#E3D4FF 55%,#FFE7A8);background-size:46px 46px,cover;background-repeat:repeat,no-repeat}
+/* ===== Put things back ===== */
+
+/* 1. Home and Today backgrounds back to your pictures (Pink) */
+html[data-theme='pink'] body.t-home::before{background-image:url('3309fe6b0d1c4a0e3b04c2fb85a46ea0.jpg'),url('12cc13ffa774336a7c9b67fa6b3f5ad0.jpg');background-size:cover;background-repeat:no-repeat}
+html[data-theme='pink'] body.t-today::before{background-image:url('3345667b134732e192a6f9b19761866d.jpg'),url('12cc13ffa774336a7c9b67fa6b3f5ad0.jpg');background-size:cover;background-repeat:no-repeat}
+
+/* 2. Bottom bar back to the old look, no emoji */
+html[data-skin] #shell{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+html[data-skin] .tabs{background:var(--bar);border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+html[data-skin] .tab{color:var(--muted);font-weight:400;font-size:.72rem;text-shadow:none}
+html[data-skin] .tab.on{color:var(--forest);font-weight:700}
+html[data-skin] .tab .ico{width:48px;height:28px;border-radius:14px}
+html[data-skin] .tab .ico svg{display:inline}
+html[data-skin] .tabs-in .tab .ico::before{content:none!important}
+html[data-skin] .tab.on .ico{background:var(--accent);color:var(--on);box-shadow:none;transform:none}
+html[data-theme='leopard'] .tab{color:#E8C9D2}
+html[data-theme='leopard'] .tab.on{color:#fff}
+html[data-theme='leopard'] .tab.on .ico{background:#F4D2C6;color:#7A1F3D}
+html[data-theme='money'] .tab{color:#D9C68F}
+html[data-theme='money'] .tab.on{color:#fff}
+html[data-theme='money'] .tab.on .ico{background:#C9A24B;color:#1B4D3E}
+
+/* 3. The vision board on Home gets a background that fits each theme */
+html[data-theme='pink'] .home-board .canvas{background:#FFC2DC radial-gradient(circle,#fff 0 6px,transparent 7px) 0 0/34px 34px}
+html[data-theme='leopard'] .home-board .canvas{background:linear-gradient(rgba(60,20,30,.2),rgba(60,20,30,.2)),url('95ac9b3dccb9b48a5bc61fa14968e762.jpg') center/cover}
+html[data-theme='money'] .home-board .canvas{background:linear-gradient(rgba(10,30,20,.25),rgba(10,30,20,.25)),url('3ce3e404e8769a16b0efbe77ae40b512.jpg') center/cover}
+/* Top bar back to the old look */
+html[data-skin] .bar{background:var(--bar);border-bottom:1px solid var(--line)}
+html[data-skin] .brand{color:#fff;text-shadow:-3px 0 var(--accent),3px 0 var(--accent),0 -3px var(--accent),0 3px var(--accent),-2px -2px var(--accent),2px 2px var(--accent),-2px 2px var(--accent),2px -2px var(--accent),0 6px 0 rgba(0,0,0,.22)}
+html[data-skin] .bar-title,html[data-skin] .back{color:inherit}
+html[data-theme='leopard'] .bar-title,html[data-theme='leopard'] .back{color:#FFE9EF}
+html[data-theme='money'] .brand,html[data-theme='money'] .bar-title,html[data-theme='money'] .back{color:#FFF1C9}
+html[data-skin] .iconbtn{background:var(--paper);border:1px solid var(--line);box-shadow:none}
