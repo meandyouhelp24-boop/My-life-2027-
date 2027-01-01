@@ -2,16 +2,19 @@ import { h, cover, guard } from "../ui.js";
 import { SECTIONS } from "../sections.js";
 import { PRESETS, CATEGORIES } from "../skillpresets.js";
 import { progressBar, pctOf } from "../widgets.js";
-import { listSkills, skillOverview, addSkill } from "../skills.js";
+import { listSkills, skillOverview, addSkill, coverMap } from "../skills.js";
 import { skillSpace } from "./skillspace.js";
 import { projectView } from "./project.js";
+import { loadCoverCss } from "./coverpicker.js";
 
 export async function skillsView(root, id, args) {
   if (args && args[1]) return projectView(root, args[0], args[1]);
   if (args && args[0]) return skillSpace(root, args[0]);
 
+  loadCoverCss();
   const s = SECTIONS.skills;
   const [skills, ov] = await Promise.all([listSkills(), skillOverview()]);
+  const covers = await coverMap(skills);
   const list = h("div");
   if (!skills.length) list.append(h("p", { class: "empty" }, "No skills yet. Add the first one you want to learn."));
   for (const c of [...new Set(skills.map(k => k.category))]) {
@@ -20,7 +23,9 @@ export async function skillsView(root, id, args) {
       const tech = ov.techniques.filter(t => t.skill_id === k.id);
       const done = tech.filter(t => t.done_at).length;
       const n = ov.projects.filter(p => p.skill_id === k.id).length;
+      const img = covers.get(k.id);
       list.append(h("a", { class: "skill-card", href: "#/create/skills/" + k.id },
+        img ? h("img", { class: "sk-cover", src: img, alt: "", loading: "lazy" }) : null,
         h("h3", null, k.name),
         h("p", { class: "hint" }, n + (n === 1 ? " project" : " projects") + " \u00B7 " + done + "/" + tech.length + " techniques practised"),
         progressBar(pctOf(done, tech.length))));
