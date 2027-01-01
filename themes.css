@@ -90,3 +90,10 @@ html[data-skin] .pr-day{border-color:var(--line);background:var(--paper)}
 html[data-skin] .pr-day.sel{background:var(--accent);border-color:var(--accent);color:var(--on)}
 html[data-skin] .pr-cheer{background:var(--paper);border:3px dotted var(--accent)}
 html[data-skin] .pr-card{background:var(--paper)}
+/* Calendar picture */
+html[data-theme='pink'] .cal{border-radius:26px;padding:12px;border:3px solid #fff;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.45)),url('b70ea7054550bb49f0e7f77c7fc43179.jpg') center/cover;box-shadow:0 6px 0 rgba(0,0,0,.1),0 12px 22px rgba(0,0,0,.12)}
+html[data-theme='pink'] .cal-label{font-family:'Modak','Fredoka',sans-serif;font-size:1.5rem;text-align:center;color:var(--accent);text-shadow:0 2px 0 #fff}
+html[data-theme='pink'] .cal-head{font-family:var(--serif);font-weight:700;color:var(--forest)}
+html[data-theme='pink'] .cal-day{background:rgba(255,255,255,.88);border:2px solid #fff;border-radius:16px;font-family:var(--serif);font-weight:600;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.1)}
+html[data-theme='pink'] .cal-day.on{background:var(--accent);color:#fff;transform:scale(1.08)}
+html[data-theme='pink'] .cal-day.dim{opacity:.5}
