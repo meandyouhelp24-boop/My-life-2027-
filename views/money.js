@@ -50,7 +50,30 @@ function splitAmounts(rem, parts) {
   out[n - 1] += rem - base * n;
   return out;
 }
+let audio = null;
 
+function coinSound() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audio = audio || new AC();
+    if (audio.state === "suspended") audio.resume();
+    const t = audio.currentTime + 0.5;
+    [[1318.5, 0], [1975.5, 0.09]].forEach(([f, d]) => {
+      const o = audio.createOscillator();
+      const g = audio.createGain();
+      o.type = "triangle";
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + d);
+      g.gain.exponentialRampToValueAtTime(0.25, t + d + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.5);
+      o.connect(g);
+      g.connect(audio.destination);
+      o.start(t + d);
+      o.stop(t + d + 0.55);
+    });
+  } catch (e) {}
+}
 function pigSvg(id) {
   const el = h("div", { class: "pg-pig" });
   const line = 'stroke="#C48F76" stroke-width="3"';
