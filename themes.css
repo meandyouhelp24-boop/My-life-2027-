@@ -121,3 +121,42 @@ html[data-theme='pink'] .cal-day.on .n{color:#fff}
 .cal-photo{padding:0;border:3px solid #fff;border-radius:12px;overflow:hidden;background:#fff;aspect-ratio:1;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 .cal-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .cal-credit{font-size:.7rem;opacity:.7;margin:6px 0 0}
+/* Money theme colours */
+html[data-theme='money']{--forest:#1B4D3E;--sage:#C9A24B;--blush:#F6E7B8;--cream:#FFF8E6;--gold:#C9A24B;--ink:#1E2A22;--muted:#5E6B5F;--paper:rgba(255,251,240,.95);--line:rgba(27,77,62,.22);--bar:rgba(22,40,32,.94)}
+html[data-theme='money'] body{--bg:#F6E7B8;--accent:#1B4D3E;--on:#FFF8E6}
+html[data-theme='money'] .brand,html[data-theme='money'] .bar-title,html[data-theme='money'] .back{color:#FFF1C9}
+html[data-theme='money'] .iconbtn{color:var(--forest)}
+html[data-theme='money'] .tab{color:#D9C68F}
+html[data-theme='money'] .tab.on{color:#fff}
+html[data-theme='money'] .tab.on .ico{background:#C9A24B;color:#1B4D3E}
+
+/* Picture backgrounds for Leopard and Money */
+html[data-theme='leopard'] body::before,html[data-theme='money'] body::before{background-image:linear-gradient(rgba(255,245,235,.22),rgba(255,245,235,.22)),var(--pic)}
+
+html[data-theme='leopard'] body{--pic:url('95ac9b3dccb9b48a5bc61fa14968e762.jpg')}
+html[data-theme='leopard'] body.t-home{--pic:url('429ffda5dcddbc724ddf524d77bec8ea.jpg')}
+html[data-theme='leopard'] body.t-today{--pic:url('1b1ffa7aa23b134ac8bd589d8208a963.jpg')}
+html[data-theme='leopard'] body.t-learn{--pic:url('ae976b3c66b7f68f65837a2dec6ac977.jpg')}
+html[data-theme='leopard'] body.t-create{--pic:url('973d606a3647303dde0ced94300cda00.jpg')}
+html[data-theme='leopard'] body.t-me,html[data-theme='leopard'] body.t-settings{--pic:url('ea87c8e5ddf0b4e6b3a2a415a62c713b.jpg')}
+html[data-theme='leopard'] body.t-wardrobe{--pic:url('9a5d7df9d4c7e2a71d84b2af4aa30902.jpg')}
+html[data-theme='leopard'] body.t-garden{--pic:url('3fd1c6e4bd54403cc3b4474b19ea39be.jpg')}
+html[data-theme='leopard'] body.t-journal{--pic:url('348af5e2f2a0e348ee158a0aa2c58841.jpg')}
+html[data-theme='leopard'] body.t-money{--pic:url('1594e44a665d6b768b2e0ddd5c1f24cf.jpg')}
+html[data-theme='leopard'] body.t-goals{--pic:url('f39993d6693b40836b8e856b3be7bede.jpg')}
+html[data-theme='leopard'] body.t-skills{--pic:url('50730a255c33a12a10c69361dd5a9bd5.jpg')}
+html[data-theme='leopard'] body.t-growth{--pic:url('c50cc2bf55fa1bd7d7451302a28fe5d8.jpg')}
+
+html[data-theme='money'] body{--pic:url('06ca3b8279e188ea2b9c7ea22a0ad278.jpg')}
+html[data-theme='money'] body.t-home{--pic:url('63a317d3deda961f12d975783027b260.jpg')}
+html[data-theme='money'] body.t-today{--pic:url('93cff7af497ae1169b995979cb5e4176.jpg')}
+html[data-theme='money'] body.t-learn{--pic:url('cf95701bd0c73605b7ef9ce8618312dc.jpg')}
+html[data-theme='money'] body.t-create{--pic:url('f78894aa7053f478142f6f6020f29322.jpg')}
+html[data-theme='money'] body.t-me,html[data-theme='money'] body.t-settings{--pic:url('c93b7ebb2b19a33315debde9ddba805e.jpg')}
+html[data-theme='money'] body.t-wardrobe{--pic:url('272cd6fecf3b95caa1954fc61187efdc.jpg')}
+html[data-theme='money'] body.t-garden{--pic:url('b46b071d10cb23378cd14d6549bb7572.jpg')}
+html[data-theme='money'] body.t-journal{--pic:url('a739c603f763535d7401cd08d84b9522.jpg')}
+html[data-theme='money'] body.t-money{--pic:url('3ce3e404e8769a16b0efbe77ae40b512.jpg')}
+html[data-theme='money'] body.t-goals{--pic:url('bb572c51ed1bb4fc5927246b54415032.jpg')}
+html[data-theme='money'] body.t-skills{--pic:url('e3a63a3824b0ac8c1377c94a598deb8b.jpg')}
+html[data-theme='money'] body.t-growth{--pic:url('721cd6b917b3ee5e71b4ebe2c7ed2d58.jpg')}
