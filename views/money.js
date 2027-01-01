@@ -16,18 +16,17 @@ const CSS = `
 @keyframes pgdrop{0%{transform:translateY(-6px);opacity:0}25%{opacity:1}100%{transform:translateY(30px);opacity:0}}
 .pg-big{font-size:1.7rem;font-weight:700;margin:6px 0}
 .pg-to{font-size:1.4rem;color:#B5655A;font-weight:700;margin:0 0 14px}
-.pg-to{font-size:1.1rem;color:#B5655A;font-weight:700;margin:0 0 10px}
 .pg-to.ok{color:#354B3B}
-.pg-lab{font-size:.85rem;opacity:.75;margin:14px 0 6px}
-.pg-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pg-lab{font-size:.95rem;opacity:.75;margin:14px 0 6px}
+.pg-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .pg-coinbtn{width:80px;height:80px;border-radius:50%;border:4px solid #B8893F;background:radial-gradient(circle at 35% 30%,#F6DE97,#E0B04A);color:#5d4310;font:inherit;font-size:1.3rem;font-weight:700;box-shadow:0 4px 0 #B8893F}
 .pg-coinbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #B8893F}
 .pg-step{border:3px dashed #C48F76;background:#F9ECE7;border-radius:20px;padding:18px 26px;font:inherit;font-size:1.4rem;font-weight:700;color:#354B3B}
 .pg-part{border:0;width:50px;height:50px;border-radius:50%;background:#F4EBDD;color:#354B3B;font:inherit;font-size:1.2rem;font-weight:700}
 .pg-part.on{background:#354B3B;color:#fff}
 .pg-custom{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
-.pg-custom input{width:110px;padding:10px;border-radius:12px;border:1px solid #d9c7a8;font:inherit}
-.pg-link{background:none;border:0;color:#8a7a6a;text-decoration:underline;font:inherit;font-size:.85rem;margin:10px 6px 0}
+.pg-custom input{width:130px;padding:12px;border-radius:12px;border:1px solid #d9c7a8;font:inherit;font-size:1rem}
+.pg-link{background:none;border:0;color:#8a7a6a;text-decoration:underline;font:inherit;font-size:.95rem;margin:10px 6px 0}
 .pg-total{font-weight:700;margin:6px 0}
 .pg-done{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fffdf8;border-radius:16px;padding:12px 16px;margin:8px 0}
 `;
@@ -53,6 +52,7 @@ function splitAmounts(rem, parts) {
   out[n - 1] += rem - base * n;
   return out;
 }
+
 let audio = null;
 
 function coinSound() {
@@ -77,6 +77,7 @@ function coinSound() {
     });
   } catch (e) {}
 }
+
 function pigSvg(id) {
   const el = h("div", { class: "pg-pig" });
   const line = 'stroke="#C48F76" stroke-width="3"';
@@ -97,7 +98,7 @@ function pigSvg(id) {
     '<circle cx="185" cy="88" r="2.5" fill="#B5655A"/><circle cx="195" cy="88" r="2.5" fill="#B5655A"/>' +
     '<circle cx="164" cy="68" r="4.5" fill="#354B3B"/>' +
     '<rect x="95" y="38" width="36" height="7" rx="3.5" fill="#354B3B"/>' +
-    '<text class="pg-pct" x="112" y="100" text-anchor="middle" font-size="28" font-weight="700" fill="#354B3B">0%</text>' +
+    '<text class="pg-pct" x="112" y="100" text-anchor="middle" font-size="34" font-weight="700" fill="#354B3B">0%</text>' +
     '<g class="pg-coin"><circle cx="113" cy="14" r="12" fill="#E0B04A" stroke="#B8893F" stroke-width="2.5"/>' +
     '<text x="113" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#6b4c12">\u20AC</text></g>' +
     "</svg>";
@@ -109,7 +110,15 @@ function pigSvg(id) {
     set(p, drop) {
       setTimeout(() => { fill.style.transform = "scaleY(" + p / 100 + ")"; }, 30);
       pct.textContent = p + "%";
-      if (drop) { coin.classList.remove("go"); void coin.getBoundingClientRect(); coin.classList.add("go"); }
+      if (drop) {
+        coin.classList.remove("go");
+        el.classList.remove("shake");
+        void coin.getBoundingClientRect();
+        coin.classList.add("go");
+        el.classList.add("shake");
+        coinSound();
+        setTimeout(() => { try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {} }, 500);
+      }
     }
   };
 }
@@ -165,7 +174,7 @@ function piggyCard(g, reload) {
       h("div", { class: "pg-row" }, [1, 2, 5, 10, 20].map(n =>
         h("button", { type: "button", class: "pg-coinbtn", onclick: guard(async () => add(n * 100)) }, "+" + n))));
     const amt = h("input", { type: "text", inputmode: "decimal", placeholder: "Other amount" });
-    kids.push(h("div", { class: "pg-custom", style: "margin-top:12px" }, amt,
+    kids.push(h("div", { class: "pg-custom", style: "margin-top:14px" }, amt,
       h("button", { type: "button", class: "btn small", onclick: guard(async () => {
         const c = toCents(amt.value);
         if (c <= 0) { toast("Type an amount first."); return; }
