@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sort pictures</title>
+<style>
+body{font-family:sans-serif;margin:8px;background:#fff}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.c{position:relative}
+.c img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block}
+.c b{position:absolute;top:4px;left:4px;background:#000;color:#fff;font-size:20px;padding:2px 9px;border-radius:12px}
+</style>
+</head>
+<body>
+<h3>Tell me which numbers are Warm Leopard and which are Money</h3>
+<div class="g" id="g"></div>
+<script>
+const F = ["06ca3b8279e188ea2b9c7ea22a0ad278","1594e44a665d6b768b2e0ddd5c1f24cf","1b1ffa7aa23b134ac8bd589d8208a963","272cd6fecf3b95caa1954fc61187efdc","348af5e2f2a0e348ee158a0aa2c58841","3ce3e404e8769a16b0efbe77ae40b512","3fd1c6e4bd54403cc3b4474b19ea39be","429ffda5dcddbc724ddf524d77bec8ea","50730a255c33a12a10c69361dd5a9bd5","63a317d3deda961f12d975783027b260","721cd6b917b3ee5e71b4ebe2c7ed2d58","93cff7af497ae1169b995979cb5e4176","95ac9b3dccb9b48a5bc61fa14968e762","973d606a3647303dde0ced94300cda00","9a5d7df9d4c7e2a71d84b2af4aa30902","a739c603f763535d7401cd08d84b9522","ae976b3c66b7f68f65837a2dec6ac977","b46b071d10cb23378cd14d6549bb7572","bb572c51ed1bb4fc5927246b54415032","c50cc2bf55fa1bd7d7451302a28fe5d8","c93b7ebb2b19a33315debde9ddba805e","cf95701bd0c73605b7ef9ce8618312dc","e3a63a3824b0ac8c1377c94a598deb8b","ea87c8e5ddf0b4e6b3a2a415a62c713b","f39993d6693b40836b8e856b3be7bede","f78894aa7053f478142f6f6020f29322"];
+document.getElementById("g").innerHTML = F.map((f, i) => '<div class="c"><img src="' + f + '.jpg"><b>' + (i + 1) + '</b></div>').join("");
+</script>
+</body>
+</html>
