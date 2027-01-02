@@ -18,6 +18,7 @@ import { experiencesView } from "./views/experiences.js";
 import { monthlyView } from "./views/monthly.js";
 import { readingView } from "./views/reading.js";
 import { gardenView } from "./views/garden.js";
+import { healthyView } from "./views/healthy.js";
 
 const $ = id => document.getElementById(id);
 const VIEWS = { wardrobe: wardrobeView, goals: goalsView, journal: journalView, progress: progressView, settings: settingsView, skills: skillsView, money: moneyView, experiences: experiencesView, monthly: monthlyView, growth: readingView, garden: gardenView };
