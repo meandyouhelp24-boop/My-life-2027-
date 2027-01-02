@@ -74,8 +74,9 @@ function gauge(pct, color, big, small) {
 
 function glass(pct) {
   const p = Math.max(0, Math.min(1, pct));
+  const SIDE = 36, BOTTOM = 18, MAXH = 55, TAPER = 8;
   return "<div style='position:relative;width:200px;height:200px;margin:auto'>" +
-    "<div style='position:absolute;left:30%;right:30%;bottom:14%;height:" + (p * 62).toFixed(1) + "%;background:linear-gradient(#7FC8FF,#4AA3E8);border-radius:4px 4px 14px 14px;opacity:.85'></div>" +
+    "<div style='position:absolute;left:" + SIDE + "%;right:" + SIDE + "%;bottom:" + BOTTOM + "%;height:" + (p * MAXH).toFixed(1) + "%;background:linear-gradient(#7FC8FF,#4AA3E8);clip-path:polygon(0 0,100% 0," + (100 - TAPER) + "% 100%," + TAPER + "% 100%);opacity:.85;transition:height .6s'></div>" +
     "<img src='clear-drinking-glass-transparent.png' alt='' style='position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain'></div>";
 }
 
