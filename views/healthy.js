@@ -74,10 +74,10 @@ function gauge(pct, color, big, small) {
 
 function glass(pct) {
   const p = Math.max(0, Math.min(1, pct));
-  const SIDE = 36, BOTTOM = 18, MAXH = 55, TAPER = 8;
   return "<div style='position:relative;width:200px;height:200px;margin:auto'>" +
-    "<div style='position:absolute;left:" + SIDE + "%;right:" + SIDE + "%;bottom:" + BOTTOM + "%;height:" + (p * MAXH).toFixed(1) + "%;background:linear-gradient(#7FC8FF,#4AA3E8);clip-path:polygon(0 0,100% 0," + (100 - TAPER) + "% 100%," + TAPER + "% 100%);opacity:.85;transition:height .6s'></div>" +
-    "<img src='clear-drinking-glass-transparent.png' alt='' style='position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain'></div>";
+    "<img src='clear-drinking-glass-transparent.png' alt='' style='position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain'>" +
+    "<div style='position:absolute;inset:0;clip-path:polygon(30% 18%,70% 18%,63% 82%,37% 82%)'>" +
+    "<div style='position:absolute;left:0;right:0;bottom:18%;height:" + (p * 64).toFixed(1) + "%;background:linear-gradient(#8FD0FF,#3F98E8);opacity:.7;transition:height .6s'></div></div></div>";
 }
 
 function bars(vals, goal, color) {
