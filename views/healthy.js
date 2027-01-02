@@ -32,10 +32,13 @@ function tone(freq, start, len, type, vol) {
     o.start(t); o.stop(t + len + 0.02);
   } catch (e) {}
 }
-const gulp = () => { tone([380, 1100], 0, 0.22); tone([420, 1200], 0.13, 0.22); tone([700, 260], 0.28, 0.25); };
-const drain = () => tone([700, 250], 0, 0.25);
-const tick = () => tone([600, 900], 0, 0.12, "triangle", 0.25);
-const cheer = () => [523, 659, 784, 1047].forEach((f, i) => tone([f, f], i * 0.13, 0.3, "triangle", 0.3));
+const play = (file, fallback) => {
+  try { const a = new Audio(file); a.play().catch(fallback); } catch (e) { fallback(); }
+};
+const gulp = () => play("mixkit-water-splash-1311.wav", () => { tone([380, 1100], 0, 0.22); tone([420, 1200], 0.13, 0.22); tone([700, 260], 0.28, 0.25); });
+const drain = () => play("mixkit-water-splash-1311.wav", () => tone([700, 250], 0, 0.25));
+const tick = () => play("freesound_community-pop-39222.mp3", () => tone([600, 900], 0, 0.12, "triangle", 0.25));
+const cheer = () => play("mixkit-achievement-bell-600.wav", () => [523, 659, 784, 1047].forEach((f, i) => tone([f, f], i * 0.13, 0.3, "triangle", 0.3)));
 
 function addStyle() {
   if (document.getElementById("hl-style")) return;
