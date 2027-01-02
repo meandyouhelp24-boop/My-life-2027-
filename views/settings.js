@@ -4,6 +4,42 @@ import { SECTIONS } from "../sections.js";
 import { exportAll } from "../export.js";
 import { listTags, addTag, removeTag } from "../tags.js";
 
+function installCard() {
+  const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  const note = h("p", { class: "hint" });
+  const btn = h("button", { type: "button", class: "btn" }, "Install app");
+  const paint = () => {
+    if (isStandalone()) {
+      btn.hidden = true;
+      note.textContent = "The app is installed on this device.";
+    } else if (window.__installPrompt) {
+      btn.hidden = false;
+      note.textContent = "Tap Install app to add MY LIFE 2027 to your home screen.";
+    } else if (isIos) {
+      btn.hidden = false;
+      note.textContent = "On iPhone or iPad: tap the Share button in Safari, then Add to Home Screen.";
+    } else {
+      btn.hidden = false;
+      note.textContent = "If nothing opens, use your browser menu (the three dots) and choose Install app or Add to Home screen.";
+    }
+  };
+  btn.addEventListener("click", guard(async () => {
+    const p = window.__installPrompt;
+    if (!p) { paint(); toast(isIos ? "Use Share, then Add to Home Screen." : "Use the browser menu, then Install app."); return; }
+    p.prompt();
+    const choice = await p.userChoice;
+    window.__installPrompt = null;
+    toast(choice && choice.outcome === "accepted" ? "Installing..." : "No problem. You can install it later.");
+    paint();
+  }));
+  window.addEventListener("installready", paint);
+  window.addEventListener("appinstalled", paint);
+  paint();
+  return h("div", { class: "card" }, h("h2", null, "Install the app"),
+    h("p", null, "Put MY LIFE 2027 on your phone like a normal app."), btn, note);
+}
+
 export async function settingsView(root) {
   const s = SECTIONS.settings;
   const { data: { session } } = await sb.auth.getSession();
@@ -53,6 +89,7 @@ export async function settingsView(root) {
     h("div", { class: "card" }, h("h2", null, "Your account"),
       h("p", null, "Signed in as " + (session ? session.user.email : "")),
       h("button", { type: "button", class: "btn ghost", onclick: () => sb.auth.signOut() }, "Sign out")),
+    installCard(),
     h("div", { class: "card" }, h("h2", null, "My banner reminders"),
       h("p", { class: "hint" }, "These appear on the banner at the top of Home, after your vision board. Only you see yours."),
       tagList, tagForm),
