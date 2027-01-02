@@ -9,7 +9,8 @@ store.days = store.days || {};
 const save = () => localStorage.setItem(KEY, JSON.stringify(store));
 const rec = d => (store.days[d] = store.days[d] || { water: 0, steps: 0, sleep: 0, food: [] });
 
-const FOODS = [["🥦", "Vegetables"], ["🍎", "Fruit"], ["🍗", "Protein"], ["🌾", "Wholegrains"], ["💧", "Water, not fizzy"], ["🥜", "Healthy fats"], ["🚫", "No junk food"]];
+const FOODS = [["fresh-orange-carrot-transparent.png", "Vegetables"], ["red-apple-transparent.png", "Fruit"], ["fried-chicken-drumstick-transparent.png", "Protein"], ["bread-roll-transparent.png", "Wholegrains"], ["plastic-water-bottle-transparent.png", "Water, not fizzy"], ["🥜", "Healthy fats"], ["classic-cheeseburger-transparent.png", "No junk food"]];
+const pic = e => e.endsWith(".png") ? h("img", { src: e, alt: "", class: "himg" }) : h("span", null, e);
 const DAY = 86400000;
 const utc = s => Date.parse(s + "T00:00:00Z");
 const iso = ms => new Date(ms).toISOString().slice(0, 10);
@@ -57,7 +58,8 @@ function addStyle() {
     ".hl .htile span{display:block;font-size:2.2rem;line-height:1.2}" +
     ".hl .htile.on{background:#fff;color:#8A1F66;transform:scale(1.04)}" +
     ".hl .hstat{display:flex;justify-content:space-around;text-align:center;margin-top:8px}" +
-    ".hl .hstat b{display:block;font-size:1.5rem}";
+    ".hl .hstat b{display:block;font-size:1.5rem}" +
+    ".hl .himg{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 4px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}";
   document.head.append(st);
 }
 
@@ -156,7 +158,7 @@ export async function healthyView(root) {
           h("button", { type: "button", class: "htile" + (d.food.includes(i) ? " on" : ""), onclick: () => {
             d.food = d.food.includes(i) ? d.food.filter(x => x !== i) : d.food.concat(i);
             tick(); refresh();
-          } }, h("span", null, e), name)))),
+          } }, pic(e), name)))),
 
       h("div", { class: "hcard" }, h("h2", null, "\uD83D\uDCCA My week"),
         h("p", { class: "hbig" }, "Water"), svg(bars(week.map(o => ({ l: o.l, now: o.now, v: o.w })), g.water, "#7FC8FF")),
