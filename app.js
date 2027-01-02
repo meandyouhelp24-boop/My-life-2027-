@@ -21,7 +21,7 @@ import { gardenView } from "./views/garden.js";
 import { healthyView } from "./views/healthy.js";
 
 const $ = id => document.getElementById(id);
-const VIEWS = { wardrobe: wardrobeView, goals: goalsView, journal: journalView, progress: progressView, settings: settingsView, skills: skillsView, money: moneyView, experiences: experiencesView, monthly: monthlyView, growth: readingView, garden: gardenView garden: gardenView, healthy: healthyView };};
+const VIEWS = { wardrobe: wardrobeView, goals: goalsView, journal: journalView, progress: progressView, settings: settingsView, skills: skillsView, money: moneyView, experiences: experiencesView, monthly: monthlyView, growth: readingView, garden: gardenView, healthy: healthyView };
 const TAB_VIEWS = {
   home: homeView,
   today: todayView,
