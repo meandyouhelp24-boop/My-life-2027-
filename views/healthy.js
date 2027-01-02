@@ -73,13 +73,10 @@ function gauge(pct, color, big, small) {
 }
 
 function glass(pct) {
-  const p = Math.max(0, Math.min(1, pct)), y = (165 - p * 150).toFixed(1);
-  return "<svg viewBox='0 0 120 175' width='190' style='display:block;margin:auto'>" +
-    "<defs><clipPath id='gc'><path d='M20 15 H100 L92 158 Q91 166 84 166 H36 Q29 166 28 158 Z'/></clipPath></defs>" +
-    "<g clip-path='url(#gc)'><rect x='0' y='0' width='120' height='175' fill='rgba(255,255,255,.12)'/>" +
-    "<path d='M0 0 Q20 -8 40 0 T80 0 T120 0 T160 0 T200 0 V200 H0 Z' fill='#7FC8FF' transform='translate(0," + y + ")'>" +
-    "<animateTransform attributeName='transform' type='translate' values='0 " + y + ";-40 " + y + "' dur='2s' repeatCount='indefinite'/></path></g>" +
-    "<path d='M20 15 H100 L92 158 Q91 166 84 166 H36 Q29 166 28 158 Z' fill='none' stroke='#fff' stroke-width='3'/></svg>";
+  const p = Math.max(0, Math.min(1, pct));
+  return "<div style='position:relative;width:200px;height:200px;margin:auto'>" +
+    "<div style='position:absolute;left:30%;right:30%;bottom:14%;height:" + (p * 62).toFixed(1) + "%;background:linear-gradient(#7FC8FF,#4AA3E8);border-radius:4px 4px 14px 14px;opacity:.85'></div>" +
+    "<img src='clear-drinking-glass-transparent.png' alt='' style='position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain'></div>";
 }
 
 function bars(vals, goal, color) {
