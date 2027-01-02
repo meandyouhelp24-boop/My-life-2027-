@@ -29,6 +29,14 @@ const CSS = `
 .pg-link{background:none;border:0;color:#8a7a6a;text-decoration:underline;font:inherit;font-size:.95rem;margin:10px 6px 0}
 .pg-total{font-weight:700;margin:6px 0}
 .pg-done{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fffdf8;border-radius:16px;padding:12px 16px;margin:8px 0}
+.pg-stage{position:relative;max-width:300px;margin:10px auto}
+.pg-img{width:100%;display:block;mix-blend-mode:multiply}
+.pg-stage .pg-coin{position:absolute;top:-4px;left:50%;width:18%;margin-left:-9%;opacity:0}
+.pg-stage .pg-coin.go{animation:pgdrop .8s ease-in}
+.pg-pig.shake .pg-img{animation:pgshake .5s ease-in-out .5s;transform-origin:50% 90%}
+.pg-bar{height:18px;border-radius:9px;background:#F4EBDD;overflow:hidden;max-width:300px;margin:6px auto}
+.pg-bf{height:100%;width:0;background:linear-gradient(90deg,#F0C96B,#E0B04A);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.pg-pctx{font-size:1.6rem;font-weight:700;color:#354B3B}
 `;
 
 function loadCss() {
@@ -88,35 +96,17 @@ function coinSound() {
 
 function pigSvg(id) {
   const el = h("div", { class: "pg-pig" });
-  const line = 'stroke="#C48F76" stroke-width="3"';
   el.innerHTML =
-    '<svg viewBox="0 0 230 160" role="img" aria-label="Piggy bank">' +
-    '<defs><clipPath id="pgc' + id + '"><ellipse cx="112" cy="84" rx="76" ry="52"/></clipPath></defs>' +
-    '<path d="M70 50L76 14L106 40Z" fill="#E9AFA3" ' + line + ' stroke-linejoin="round"/>' +
-    '<path d="M126 40L154 14L158 52Z" fill="#E9AFA3" ' + line + ' stroke-linejoin="round"/>' +
-    '<path d="M38 80C14 80 12 56 30 54" fill="none" stroke="#E9AFA3" stroke-width="6" stroke-linecap="round"/>' +
-    '<rect x="62" y="120" width="20" height="28" rx="9" fill="#E9AFA3" ' + line + '/>' +
-    '<rect x="92" y="122" width="20" height="26" rx="9" fill="#E9AFA3" ' + line + '/>' +
-    '<rect x="128" y="122" width="20" height="26" rx="9" fill="#E9AFA3" ' + line + '/>' +
-    '<rect x="158" y="120" width="20" height="28" rx="9" fill="#E9AFA3" ' + line + '/>' +
-    '<ellipse cx="112" cy="84" rx="76" ry="52" fill="#F6D3CA"/>' +
-    '<g clip-path="url(#pgc' + id + ')"><rect class="pg-fill" x="30" y="30" width="170" height="108" fill="#F0C96B"/></g>' +
-    '<ellipse cx="112" cy="84" rx="76" ry="52" fill="none" ' + line + '/>' +
-    '<ellipse cx="190" cy="88" rx="17" ry="14" fill="#E9AFA3" ' + line + '/>' +
-    '<circle cx="185" cy="88" r="2.5" fill="#B5655A"/><circle cx="195" cy="88" r="2.5" fill="#B5655A"/>' +
-    '<circle cx="164" cy="68" r="4.5" fill="#354B3B"/>' +
-    '<rect x="95" y="38" width="36" height="7" rx="3.5" fill="#354B3B"/>' +
-    '<text class="pg-pct" x="112" y="100" text-anchor="middle" font-size="34" font-weight="700" fill="#354B3B">0%</text>' +
-    '<g class="pg-coin"><circle cx="113" cy="14" r="12" fill="#E0B04A" stroke="#B8893F" stroke-width="2.5"/>' +
-    '<text x="113" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#6b4c12">\u20AC</text></g>' +
-    "</svg>";
-  const fill = el.querySelector(".pg-fill");
-  const pct = el.querySelector(".pg-pct");
+    '<div class="pg-stage"><img class="pg-img" src="piggy-bank.png" alt="Piggy bank">' +
+    '<img class="pg-coin" src="savings-coin.png" alt=""></div>' +
+    '<div class="pg-bar"><div class="pg-bf"></div></div><div class="pg-pctx">0%</div>';
+  const fill = el.querySelector(".pg-bf");
+  const pct = el.querySelector(".pg-pctx");
   const coin = el.querySelector(".pg-coin");
   return {
     el,
     set(p, drop) {
-      setTimeout(() => { fill.style.transform = "scaleY(" + p / 100 + ")"; }, 30);
+      setTimeout(() => { fill.style.width = p + "%"; }, 30);
       pct.textContent = p + "%";
       if (drop) {
         coin.classList.remove("go");
