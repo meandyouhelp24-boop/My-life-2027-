@@ -1,6 +1,7 @@
 import { h, toast } from "../ui.js";
 import { saveLog } from "../reading.js";
 import { WEEKS } from "../bookweeks.js";
+import { openBook } from "./flipbook.js";
 
 const DAY = 86400000;
 const EG = [
@@ -70,10 +71,27 @@ export function bookCard(level, monday, rows, redraw) {
   };
   const list = PICS[document.documentElement.dataset.theme];
   const bg = list ? "background-image:url('" + list[n] + ".jpg')" : "";
+    const bookBtn = h("button", { type: "button", class: "btn", onclick: () => openBook({
+    type: "habits", key: "book-" + n + "-" + level, title: w.t, run: "ATOMIC HABITS",
+    blocks: [
+      { t: "h", text: w.t },
+      { t: "p", text: simple ? w.kid : w.big },
+      { t: "p", label: "This week: ", text: simple ? w.kidTry : w.try },
+      { t: "p", label: "Real-life example: ", text: (simple ? EG : EG2)[n] }
+    ],
+    notes: () => {
+      const ta = h("textarea", { placeholder: "What did I learn?", maxlength: "2000" });
+      ta.value = note.value;
+      ta.addEventListener("input", () => { note.value = ta.value; });
+      return [h("h3", { class: "fb-h" }, "What I learned"), ta,
+        h("button", { type: "button", class: "btn", onclick: () => { note.value = ta.value; save(); } }, "Save")];
+    }
+  }) }, "Open as a book");
   return h("div", { class: "bk card", style: bg },
     h("span", { class: "script" }, "Book of the week \u00B7 Week " + (n + 1) + " of " + WEEKS.length),
     h("h2", null, w.t),
     h("p", { class: "hint" }, "Ideas from Atomic Habits by James Clear, in our own words"),
+               h("div", { class: "bk-in" }, bookBtn),
     simple ? h("div", { class: "bk-pic" }, w.pic) : null,
     h("div", { class: "bk-in" }, h("p", null, simple ? w.kid : w.big)),
     h("div", { class: "bk-in" }, h("b", null, "This week: "), simple ? w.kidTry : w.try),
