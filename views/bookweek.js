@@ -3,6 +3,34 @@ import { saveLog } from "../reading.js";
 import { WEEKS } from "../bookweeks.js";
 
 const DAY = 86400000;
+const EG = [
+  "Hold the door open for someone. Drink one glass of water. Read just one page.",
+  "Share your snack with a friend, then say: I am a kind person.",
+  "Put your water bottle next to your bed, so you see it first thing in the morning.",
+  "After I brush my teeth, I will make my bed.",
+  "Play your favourite song while you tidy your room, and only then.",
+  "Put your clothes out tonight, so getting dressed in the morning is easy.",
+  "Put the fruit on the table and the sweets on a high shelf.",
+  "After you finish your homework, stick a gold star on your chart.",
+  "Tick a box on the calendar every time you drink your water.",
+  "If you skip reading on Monday, read just one page on Tuesday.",
+  "Leave the tablet in another room while you do your homework.",
+  "Look back: I made my bed every day. I will keep doing that."
+  ];
+  const EG2 = [
+  "Do two push-ups, or read one page, or send one message to a friend. The size doesn't matter, the daily repeat does.",
+  "Instead of saying I want to save money, say I am a saver, then move 5 euro to savings today.",
+  "Put your running shoes by the front door tonight, so you see them the moment you wake up.",
+  "After I pour my morning coffee, I will write one line in my journal.",
+  "Only listen to your favourite podcast while you fold the laundry, so tidying becomes something you look forward to.",
+  "Pack your gym bag the night before, or lay out your work clothes, so starting takes no effort.",
+  "Leave your phone charging in another room at night, and put your book on your pillow.",
+  "After a workout or a study session, tick it off in a tracker and enjoy a small treat like a nice tea.",
+  "Mark an X on the calendar for every day you do your habit, and try not to break the chain.",
+  "If you skip the gym on Monday, do a 10-minute walk on Tuesday. Never let one miss become two.",
+  "To cut down on scrolling, delete the app from your home screen, log out each time, and tell a friend to ask you about it.",
+  "Look back at the 12 weeks: which habit helped most? Keep that one, and write down how you will keep it going."
+];
 const utc = s => Date.parse(s + "T00:00:00Z");
 
 function addStyle() {
@@ -49,6 +77,7 @@ export function bookCard(level, monday, rows, redraw) {
     simple ? h("div", { class: "bk-pic" }, w.pic) : null,
     h("div", { class: "bk-in" }, h("p", null, simple ? w.kid : w.big)),
     h("div", { class: "bk-in" }, h("b", null, "This week: "), simple ? w.kidTry : w.try),
+                   h("div", { class: "bk-in" }, h("b", null, "Real-life example: "), (simple ? EG : EG2)[n]),
     h("div", { class: "bk-in" }, h("b", null, "What I learned"), note,
       h("button", { type: "button", class: "btn", onclick: save }, "Save")));
 }
