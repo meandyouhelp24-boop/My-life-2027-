@@ -3,6 +3,7 @@ import { SECTIONS } from "../sections.js";
 import { searchPhotos, trackDownload, SOURCE_URL } from "../photosearch.js";
 import { PEOPLE } from "../learn/people.js";
 import { getLevel, setLevel, logRows, saveLog, fetchPassage } from "../reading.js";import { bookCard } from "./bookweek.js";
+import { openBook } from "./flipbook.js";
 
 const DAY = 86400000;
 const utc = s => Date.parse(s + "T00:00:00Z");
@@ -33,6 +34,25 @@ function passageBlock(p) {
     h("button", { type: "button", class: "btn ghost small", onclick: () => speak(p.verses.map(v => v.text).join(" ")) }, "Listen"));
 }
 
+function passageBlocks(p) {
+  return [{ t: "h", text: String(p.reference || "").toUpperCase() }]
+    .concat(p.verses.map(v => ({ t: "v", n: Number(v.n), text: v.text })));
+}
+
+function notesPage(note, doSave) {
+  const ta = h("textarea", { placeholder: "What did I learn?", maxlength: "2000" });
+  ta.value = note.value;
+  ta.addEventListener("input", () => { note.value = ta.value; });
+  const btn = h("button", { type: "button", class: "btn" }, "I have read it. Save");
+  btn.addEventListener("click", guard(async () => {
+    note.value = ta.value;
+    await doSave();
+    btn.textContent = "Saved \u2713";
+    setTimeout(() => { btn.textContent = "I have read it. Save"; }, 2500);
+  }));
+  return [h("h3", { class: "fb-h" }, "What I learned"), ta, btn];
+}
+
 export async function readingView(root) {
   const s = SECTIONS.growth;
   const today = localToday();
@@ -52,10 +72,20 @@ export async function readingView(root) {
       const n = done ? done.page : (rows.filter(r => r.kind === "psalm").length % 150) + 1;
       note.value = done && done.note ? done.note : "";
       const holder = h("div", null, h("p", { class: "hint" }, "Loading Psalm " + n + "..."));
-      fetchPassage("Psalm " + n, "web").then(p => holder.replaceChildren(passageBlock(p)))
+      let psg = null;
+      const bookBtn = h("button", { type: "button", class: "btn", disabled: true }, "Open as a book");
+      bookBtn.addEventListener("click", () => {
+        if (!psg) return;
+        openBook({
+          type: "bible", key: "psalm-" + n, title: "Psalm " + n, run: "PSALMS",
+          blocks: passageBlocks(psg),
+          notes: () => notesPage(note, async () => { await save(); toast("Saved."); await draw(); })
+        });
+      });
+      fetchPassage("Psalm " + n, "web").then(p => { psg = p; holder.replaceChildren(passageBlock(p)); bookBtn.disabled = false; })
         .catch(e => holder.replaceChildren(h("p", { class: "err" }, e.message)));
       save = () => saveLog(today, "psalm", "Psalm " + n, n, note.value.trim());
-      body.append(h("div", { class: "card" }, h("h2", null, "Psalm of the day"), h("p", { class: "hint" }, "Psalm " + n), holder));
+      body.append(h("div", { class: "card" }, h("h2", null, "Psalm of the day"), h("p", { class: "hint" }, "Psalm " + n), holder, bookBtn));
     } else {
       const monday = mondayOf(today);
       const idx = Math.floor((utc(monday) - utc("2026-12-28")) / (7 * DAY));
@@ -79,7 +109,18 @@ export async function readingView(root) {
             h("a", { class: "btn ghost small", href: "https://www.youtube.com/watch?v=" + p.video, target: "_blank", rel: "noopener" }, "Open on YouTube"))
         : h("a", { class: "btn", href: "https://www.youtube.com/results?search_query=" + encodeURIComponent(p.name + " Bible story for kids"), target: "_blank", rel: "noopener" }, "Find a video about " + p.name);
       const holder = h("div", null, h("p", { class: "hint" }, "Loading " + p.passage + "..."));
-      fetchPassage(p.passage, "bbe").then(r => holder.replaceChildren(passageBlock(r)))
+      let psg = null;
+      const bookBtn = h("button", { type: "button", class: "btn", disabled: true }, "Open as a book");
+      bookBtn.addEventListener("click", () => {
+        if (!psg) return;
+        openBook({
+          type: "bible", key: "friend-" + (idx + 1), title: p.name, run: "BIBLE FRIEND",
+          blocks: [{ t: "h", text: p.name.toUpperCase() }, { t: "p", text: p.story },
+            { t: "p", label: "What we can learn: ", text: p.lesson }].concat(passageBlocks(psg)),
+          notes: () => notesPage(note, async () => { await save(); toast("Saved."); await draw(); })
+        });
+      });
+      fetchPassage(p.passage, "bbe").then(r => { psg = r; holder.replaceChildren(passageBlock(r)); bookBtn.disabled = false; })
         .catch(e => holder.replaceChildren(h("p", { class: "err" }, e.message)));
       save = () => saveLog(monday, "person", p.name, idx + 1, note.value.trim());
       body.append(h("div", { class: "card" },
@@ -90,7 +131,7 @@ export async function readingView(root) {
         h("button", { type: "button", class: "btn ghost small", onclick: () => speak(p.story) }, "Listen to the story"),
         h("p", null, h("b", null, "What we can learn: "), p.lesson),
         video),
-        h("div", { class: "card" }, h("h2", null, "Read it in the Bible"), h("p", { class: "hint" }, "Bible in Basic English"), holder));
+        h("div", { class: "card" }, h("h2", null, "Read it in the Bible"), h("p", { class: "hint" }, "Bible in Basic English"), holder, bookBtn));
     }
 
     body.append(h("div", { class: "card" }, h("h2", null, "What I learned"), note,
